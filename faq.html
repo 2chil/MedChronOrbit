@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+<title>FAQ — MedChronOrbit medical chronology workbench</title>
+<meta name="description" content="Answers about MedChronOrbit: local-only processing, PHI and HIPAA, timeline fields, cost and treatment-period totals, page citations, PDF export, Pro." />
+<link rel="canonical" href="https://runlocaltools.com/MedChronOrbit/faq.html" />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#070912" />
+<meta property="og:site_name" content="MedChronOrbit" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="FAQ — MedChronOrbit medical chronology workbench" />
+<meta property="og:description" content="Answers about MedChronOrbit: local-only processing, PHI and HIPAA, timeline fields, cost and treatment-period totals, page citations, PDF export, Pro." />
+<meta property="og:url" content="https://runlocaltools.com/MedChronOrbit/faq.html" />
+<meta property="og:image" content="https://runlocaltools.com/MedChronOrbit/assets/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="FAQ — MedChronOrbit medical chronology workbench" />
+<meta name="twitter:description" content="Answers about MedChronOrbit: local-only processing, PHI and HIPAA, timeline fields, cost and treatment-period totals, page citations, PDF export, Pro." />
+<meta name="twitter:image" content="https://runlocaltools.com/MedChronOrbit/assets/og-image.png" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/style.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is MedChronOrbit legal advice, medical advice or a HIPAA-certified service?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. MedChronOrbit is a DRAFT medical chronology workbench — not legal advice, medical opinion, or HIPAA-certified EHR/BAA service. Everything runs 100% locally in your browser; zero patient data is uploaded or transmitted. A qualified legal nurse consultant, paralegal or attorney must review every entry against the cited record page before it is used in litigation, mediation or a claim."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does MedChronOrbit upload my patient records or PHI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Everything runs inside your browser tab. The page loads only its own files, there is no analytics or third-party script, and a Content-Security-Policy blocks connections to other hosts. Records you reference are never opened, read or uploaded: when you use \"Record a local PDF filename\", only the file name is read into the document register. You can confirm this in your browser's DevTools Network tab — filling in the chronology and exporting a PDF sends no request."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a medical chronology?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A medical chronology is a dated, chronological summary of a person's medical care compiled from the medical records — visits, imaging, surgery, therapy, prescriptions and costs — usually with a citation to the page each fact came from. Legal nurse consultants, paralegals, personal-injury firms and claims professionals use it to understand treatment and damages and to prepare for demand letters, depositions, mediation and trial."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does each timeline entry contain?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Date and optional time, visit type (ER, PT, Imaging, Surgery, Follow-up, Rx, Inpatient, Lab, Other), provider or clinician, facility, diagnosis / ICD-10 notes, procedure / CPT notes, cost in USD, PDF page reference, source document, an important star (★) and a summary."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are total medical cost and treatment period calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Total medical cost is the sum of the Cost field across all timeline entries (blank fields count as zero). Visit count is the number of entries. Treatment period is the number of calendar days from the earliest dated entry to the latest dated entry, inclusive — for example the same day is 1 day. Cost by facility and cost by provider tables group the entries by the exact facility or provider text entered; entries with no facility or provider are grouped as \"Unspecified\". No claim is made that charges are reasonable, paid or owed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do the filters work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Filter the timeline by visit type, facility, star (★) or a free-text search across date, provider, facility, diagnosis, procedure, summary, page reference, document and cost. The timeline stays in chronological order. The cost breakdown tables follow the filtered entries, while the overview stat boxes always show the whole case. \"Clear filters\" resets everything."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do PDF page references work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each timeline entry has a PDF page reference (for example \"p. 14\" or \"Bates 0142\") and an optional source document chosen from the documents registered in tab 3. The exported PDF prints the page reference in the Page column and the document name as \"Src:\" in the entry notes, so a reviewer can open the record and check the fact."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the source records register for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Register each medical-record PDF by document name, file name, type (ER records, imaging report, operative report, progress notes, PT notes, billing / ledger, prescription history, lab, mental health, other), page range, date range and Bates / reference. Only this metadata is stored locally — the PDF is never opened, read or uploaded."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are treatment gaps and review flags handled?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "MedChronOrbit automatically compares each dated entry with the next one and lists any interval longer than your threshold (30 days by default, editable). You can also add manual review flags for a treatment gap, missing record, contradiction or verification item, with a date, a note, a page reference and a status (Open / Reviewed). Both appear in Section 5 of the PDF."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the exported PDF watermarked? Does it include a table of contents?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No watermark, and exports are free and unlimited. The Letter-size vector PDF is built locally with pdf-lib and includes a cover page, a table of contents with page numbers, the case summary, the chronological timeline table with repeating headers, cost summary tables, the source record register, treatment gaps and flags, a preparer statement with signature lines, and the full disclaimer plus Page N of M on every page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What else can I export?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "CSV and Excel-friendly TSV files with the columns Date, Time, Type, Provider, Facility, Diagnosis, Procedure, Summary, Cost, Page ref, Document, Important — plus a JSON backup of the whole case that you can restore later on this device. DOCX and XLSX are planned Pro features."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my draft saved automatically?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — autosave is off by default to protect patient data on shared computers. When you switch \"Autosave in this browser\" on, the draft is stored only in this browser's IndexedDB (database medchronorbit) and restored when you reopen the page. Switching it off removes the stored draft. Use Save JSON for a file backup you control."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does MedChronOrbit work offline or on a phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The tool is a static page with no server dependency, so once it is loaded it keeps working without a network connection, and it fits a phone screen at 390 × 844 px. The PDF and CSV exports are still built in the browser. For long chronologies a desktop browser is more comfortable."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the review checklist calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Advisory checks cover the case name and claim number, date of injury, preparer and law firm, at least one timeline entry, a date on every entry, a PDF page reference on every entry, at least one registered source document, at least one recorded cost, and no Open review flags. A DRAFT chronology can be exported at any stage."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a Pro plan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "MedChronOrbit Pro is planned as a $29 one-time license — not on sale yet. There is no checkout or payment link. Planned extras: unlimited case library, DOCX export, XLSX export, batch ZIP, a custom firm header and optional in-browser OCR search of scanned records. The free tool includes the full timeline builder, statistics, filters, cost tables, gap detection, flags, vector PDF without watermark, CSV/TSV and JSON backup."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which codes and standards does MedChronOrbit reference?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ICD-10-CM is published by the CDC/CMS and is public; enter ICD-10-CM code notes freely. CPT® is a registered trademark of the American Medical Association — enter CPT code numbers only, because CPT descriptions are AMA copyrighted material. MedChronOrbit is independent and not affiliated with any EHR vendor, claims platform, medical association or coding authority."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="MedChronOrbit home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M10 54 H30 L38 30 L50 74 L60 44 L66 54 H90" fill="none" stroke="#0a0b1a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="50" cy="52" rx="42" ry="22" fill="none" stroke="#0a0b1a" stroke-width="5" transform="rotate(-16 50 52)"/></svg></span>
+      <span class="brand-word">Med<em>Chron</em>Orbit</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html#tool">Tool</a>
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#pro">Pro</a>
+      <a href="faq.html">FAQ</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="index.html#tool" class="nav-cta">Open the tool</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page-body">
+  <div class="container-narrow">
+    <a class="back-link" href="index.html">← Back to MedChronOrbit</a>
+    <h1>MedChronOrbit FAQ</h1>
+    <p class="muted">DRAFT medical chronology workbench — 100% in your browser.</p>
+    <div class="disclaimer-inline"><strong>DRAFT medical chronology workbench — not legal advice, medical opinion, or HIPAA-certified EHR/BAA service. Everything runs 100% locally in your browser; zero patient data is uploaded or transmitted.</strong></div>
+    <div class="faq-list">
+      <details open><summary>Is MedChronOrbit legal advice, medical advice or a HIPAA-certified service?</summary><p>No. MedChronOrbit is a DRAFT medical chronology workbench — not legal advice, medical opinion, or HIPAA-certified EHR/BAA service. Everything runs 100% locally in your browser; zero patient data is uploaded or transmitted. A qualified legal nurse consultant, paralegal or attorney must review every entry against the cited record page before it is used in litigation, mediation or a claim.</p></details>
+      <details><summary>Does MedChronOrbit upload my patient records or PHI?</summary><p>No. Everything runs inside your browser tab. The page loads only its own files, there is no analytics or third-party script, and a Content-Security-Policy blocks connections to other hosts. Records you reference are never opened, read or uploaded: when you use "Record a local PDF filename", only the file name is read into the document register. You can confirm this in your browser's DevTools Network tab — filling in the chronology and exporting a PDF sends no request.</p></details>
+      <details><summary>What is a medical chronology?</summary><p>A medical chronology is a dated, chronological summary of a person's medical care compiled from the medical records — visits, imaging, surgery, therapy, prescriptions and costs — usually with a citation to the page each fact came from. Legal nurse consultants, paralegals, personal-injury firms and claims professionals use it to understand treatment and damages and to prepare for demand letters, depositions, mediation and trial.</p></details>
+      <details><summary>What does each timeline entry contain?</summary><p>Date and optional time, visit type (ER, PT, Imaging, Surgery, Follow-up, Rx, Inpatient, Lab, Other), provider or clinician, facility, diagnosis / ICD-10 notes, procedure / CPT notes, cost in USD, PDF page reference, source document, an important star (★) and a summary.</p></details>
+      <details><summary>How are total medical cost and treatment period calculated?</summary><p>Total medical cost is the sum of the Cost field across all timeline entries (blank fields count as zero). Visit count is the number of entries. Treatment period is the number of calendar days from the earliest dated entry to the latest dated entry, inclusive — for example the same day is 1 day. Cost by facility and cost by provider tables group the entries by the exact facility or provider text entered; entries with no facility or provider are grouped as "Unspecified". No claim is made that charges are reasonable, paid or owed.</p></details>
+      <details><summary>How do the filters work?</summary><p>Filter the timeline by visit type, facility, star (★) or a free-text search across date, provider, facility, diagnosis, procedure, summary, page reference, document and cost. The timeline stays in chronological order. The cost breakdown tables follow the filtered entries, while the overview stat boxes always show the whole case. "Clear filters" resets everything.</p></details>
+      <details><summary>How do PDF page references work?</summary><p>Each timeline entry has a PDF page reference (for example "p. 14" or "Bates 0142") and an optional source document chosen from the documents registered in tab 3. The exported PDF prints the page reference in the Page column and the document name as "Src:" in the entry notes, so a reviewer can open the record and check the fact.</p></details>
+      <details><summary>What is the source records register for?</summary><p>Register each medical-record PDF by document name, file name, type (ER records, imaging report, operative report, progress notes, PT notes, billing / ledger, prescription history, lab, mental health, other), page range, date range and Bates / reference. Only this metadata is stored locally — the PDF is never opened, read or uploaded.</p></details>
+      <details><summary>How are treatment gaps and review flags handled?</summary><p>MedChronOrbit automatically compares each dated entry with the next one and lists any interval longer than your threshold (30 days by default, editable). You can also add manual review flags for a treatment gap, missing record, contradiction or verification item, with a date, a note, a page reference and a status (Open / Reviewed). Both appear in Section 5 of the PDF.</p></details>
+      <details><summary>Is the exported PDF watermarked? Does it include a table of contents?</summary><p>No watermark, and exports are free and unlimited. The Letter-size vector PDF is built locally with pdf-lib and includes a cover page, a table of contents with page numbers, the case summary, the chronological timeline table with repeating headers, cost summary tables, the source record register, treatment gaps and flags, a preparer statement with signature lines, and the full disclaimer plus Page N of M on every page.</p></details>
+      <details><summary>What else can I export?</summary><p>CSV and Excel-friendly TSV files with the columns Date, Time, Type, Provider, Facility, Diagnosis, Procedure, Summary, Cost, Page ref, Document, Important — plus a JSON backup of the whole case that you can restore later on this device. DOCX and XLSX are planned Pro features.</p></details>
+      <details><summary>Is my draft saved automatically?</summary><p>No — autosave is off by default to protect patient data on shared computers. When you switch "Autosave in this browser" on, the draft is stored only in this browser's IndexedDB (database medchronorbit) and restored when you reopen the page. Switching it off removes the stored draft. Use Save JSON for a file backup you control.</p></details>
+      <details><summary>Does MedChronOrbit work offline or on a phone?</summary><p>The tool is a static page with no server dependency, so once it is loaded it keeps working without a network connection, and it fits a phone screen at 390 × 844 px. The PDF and CSV exports are still built in the browser. For long chronologies a desktop browser is more comfortable.</p></details>
+      <details><summary>How is the review checklist calculated?</summary><p>Advisory checks cover the case name and claim number, date of injury, preparer and law firm, at least one timeline entry, a date on every entry, a PDF page reference on every entry, at least one registered source document, at least one recorded cost, and no Open review flags. A DRAFT chronology can be exported at any stage.</p></details>
+      <details><summary>Is there a Pro plan?</summary><p>MedChronOrbit Pro is planned as a $29 one-time license — not on sale yet. There is no checkout or payment link. Planned extras: unlimited case library, DOCX export, XLSX export, batch ZIP, a custom firm header and optional in-browser OCR search of scanned records. The free tool includes the full timeline builder, statistics, filters, cost tables, gap detection, flags, vector PDF without watermark, CSV/TSV and JSON backup.</p></details>
+      <details><summary>Which codes and standards does MedChronOrbit reference?</summary><p>ICD-10-CM is published by the CDC/CMS and is public; enter ICD-10-CM code notes freely. CPT® is a registered trademark of the American Medical Association — enter CPT code numbers only, because CPT descriptions are AMA copyrighted material. MedChronOrbit is independent and not affiliated with any EHR vendor, claims platform, medical association or coding authority.</p></details>
+    </div>
+    <p class="small muted" style="margin-top:16px">Ready to start? <a href="index.html#tool">Open the chronology workbench</a> · <a href="about.html">About MedChronOrbit</a> · <a href="privacy.html">Privacy policy</a></p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div><strong>MedChronOrbit</strong> · <span>Browser-local DRAFT medical chronology workbench — 100% in your browser.</span></div>
+    <div class="footer-links">
+      <a href="index.html#tool">Open the tool</a>
+      <a href="faq.html">FAQ</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="https://runlocaltools.com/">RunLocalTools — more private browser tools</a>
+    </div>
+  </div>
+  <div class="container">
+    <p class="footer-note">DRAFT medical chronology workbench — not legal advice, medical opinion, or HIPAA-certified EHR/BAA service. Everything runs 100% locally in your browser; zero patient data is uploaded or transmitted. MedChronOrbit is independent and not affiliated with any EHR vendor, claims platform or medical association. CPT® is a registered trademark of the American Medical Association.</p>
+  </div>
+  <div class="container footer-network">
+    <span>More free local tools by <a href="https://runlocaltools.com/">RunLocalTools</a>:</span>
+    <a href="https://snipbg.runlocaltools.com/">SnipBG</a>
+    <a href="https://textorbit.runlocaltools.com/">TextOrbit</a>
+    <a href="https://signlane.runlocaltools.com/">SignLane</a>
+    <a href="https://saveimageas.runlocaltools.com/">Save Image As</a>
+    <a href="https://gridtosheet.runlocaltools.com/">GridToSheet</a>
+    <a href="https://waveorbit.runlocaltools.com/">WaveOrbit</a>
+    <a href="https://upscalenest.runlocaltools.com/">UpscaleNest</a>
+    <a href="https://invoorbit.runlocaltools.com/">InvoOrbit</a>
+    <a href="https://runlocaltools.com/PayAppOrbit/">PayAppOrbit</a>
+    <a href="https://runlocaltools.com/SDSOrbit/">SDSOrbit</a>
+    <a href="https://runlocaltools.com/SuperbillOrbit/">SuperbillOrbit</a>
+    <a href="https://runlocaltools.com/LeaseOrbit/">LeaseOrbit</a>
+    <a href="https://nutrilabelorbit.runlocaltools.com/">NutriLabelOrbit</a>
+  </div>
+</footer>
+</body>
+</html>

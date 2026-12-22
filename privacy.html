@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+<title>Privacy policy — MedChronOrbit</title>
+<meta name="description" content="MedChronOrbit privacy policy: 100% browser-local processing, no upload, no analytics, no cookies, no third-party scripts. Autosave is off by default." />
+<link rel="canonical" href="https://runlocaltools.com/MedChronOrbit/privacy.html" />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#070912" />
+<meta property="og:site_name" content="MedChronOrbit" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Privacy policy — MedChronOrbit" />
+<meta property="og:description" content="MedChronOrbit privacy policy: 100% browser-local processing, no upload, no analytics, no cookies, no third-party scripts. Autosave is off by default." />
+<meta property="og:url" content="https://runlocaltools.com/MedChronOrbit/privacy.html" />
+<meta property="og:image" content="https://runlocaltools.com/MedChronOrbit/assets/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Privacy policy — MedChronOrbit" />
+<meta name="twitter:description" content="MedChronOrbit privacy policy: 100% browser-local processing, no upload, no analytics, no cookies, no third-party scripts. Autosave is off by default." />
+<meta name="twitter:image" content="https://runlocaltools.com/MedChronOrbit/assets/og-image.png" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="MedChronOrbit home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M10 54 H30 L38 30 L50 74 L60 44 L66 54 H90" fill="none" stroke="#0a0b1a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="50" cy="52" rx="42" ry="22" fill="none" stroke="#0a0b1a" stroke-width="5" transform="rotate(-16 50 52)"/></svg></span>
+      <span class="brand-word">Med<em>Chron</em>Orbit</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html#tool">Tool</a>
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#pro">Pro</a>
+      <a href="faq.html">FAQ</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="index.html#tool" class="nav-cta">Open the tool</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page-body">
+  <div class="container-narrow">
+    <a class="back-link" href="index.html">← Back to MedChronOrbit</a>
+    <h1>Privacy policy</h1>
+    <p class="muted">Last updated: 23 December 2026</p>
+
+    <div class="prose-card" style="margin:14px 0 22px">
+      <strong>Short version:</strong> MedChronOrbit runs entirely in your browser. What you type is never sent to a server. There is no account, no analytics, no advertising, no cookie and no third-party script. Drafts are stored only on your device — and only if you switch autosave on, because it is off by default. You can erase everything at any time with the Clear button or your browser's site-data controls.
+    </div>
+
+    <h2>What MedChronOrbit processes, and where</h2>
+    <table class="page-table">
+      <thead><tr><th>Data</th><th>Where it lives</th><th>Who receives it</th></tr></thead>
+      <tbody>
+        <tr><td>Case summary, timeline entries, source-document metadata (file names and page ranges), review flags and settings</td><td>In the page's memory while open; if you switch on "Autosave in this browser", saved to this browser's IndexedDB (database <code>medchronorbit</code>, store <code>kv</code>, key <code>draft</code>)</td><td>Nobody — no network request carries it</td></tr>
+        <tr><td>Source PDF files you reference</td><td>Not opened, read, stored or uploaded — only the file name and page range you type (or capture with "Record a local PDF filename") are kept</td><td>Nobody</td></tr>
+        <tr><td>Autosave preference</td><td>This browser's localStorage (<code>medchronorbit_autosave</code>)</td><td>Nobody</td></tr>
+        <tr><td>JSON backup</td><td>A file your browser downloads to your device when you click Save JSON</td><td>Nobody except wherever you choose to store or send the file</td></tr>
+        <tr><td>Chronology PDF, CSV and TSV</td><td>Generated in the browser and downloaded to your device</td><td>Nobody except wherever you choose to store or send them</td></tr>
+      </tbody>
+    </table>
+
+    <h2>What is transmitted</h2>
+    <p>Nothing you enter is transmitted. The page loads only its own static files from this site: HTML pages, <code>assets/style.css</code>, <code>assets/app.js</code>, <code>assets/vendor/pdf-lib.min.js</code>, <code>assets/og-image.png</code> and <code>assets/favicon.svg</code>. To enforce this, every page declares a Content-Security-Policy with <code>connect-src 'self'</code>, <code>script-src 'self'</code> and <code>default-src 'self'</code>, so the browser refuses any request to another host. There is no analytics tag, no advertising script, no pixel and no third-party font.</p>
+    <p>You can verify this yourself: open your browser's developer tools → Network tab, reload the page, then fill in the chronology or click Download chronology PDF — all requests go to this site only, and generating the PDF makes no request at all.</p>
+
+    <h2>HIPAA and protected health information</h2>
+    <p>MedChronOrbit is not a HIPAA-certified electronic health record and does not create a HIPAA business associate agreement (BAA). Because no server is involved and nothing is transmitted, the patient information you enter does not leave your device through this tool; how you secure your device, your downloads and any file you choose to share is up to you. Medical records can include especially sensitive mental-health or substance-use information — enter only what your work requires, and prefer a patient identifier such as initials or a claim ID rather than a full name where possible.</p>
+
+    <h2>Hosting</h2>
+    <p>This site is hosted as a static site on GitHub Pages. Like any web server, GitHub may record standard access logs (IP address, browser user agent, requested file) for the files the page loads. That applies to every website you visit and does not include anything you type into MedChronOrbit.</p>
+
+    <h2>Cookies and tracking</h2>
+    <p>MedChronOrbit sets no cookies, loads no tracking script and performs no cross-site or behavioral advertising. Only the local storage uses described above exist.</p>
+
+    <h2>Your control</h2>
+    <ul>
+      <li><strong>Clear</strong> in the toolbar deletes the autosaved draft from this browser.</li>
+      <li>Switching "Autosave in this browser" off removes the stored draft and stops further storage.</li>
+      <li>Your browser's site-data settings can remove IndexedDB and localStorage for this site at any time.</li>
+      <li>Because nothing is sent to us, there is no server-side copy to delete.</li>
+    </ul>
+
+    <h2>Children</h2>
+    <p>MedChronOrbit is a professional document tool and is not directed at children under 13.</p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, the date at the top of this page will be updated.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about privacy can be raised through the <a href="faq.html">FAQ page</a> and the RunLocalTools contact link.</p>
+
+    <div class="disclaimer-inline"><strong>DRAFT medical chronology workbench — not legal advice, medical opinion, or HIPAA-certified EHR/BAA service. Everything runs 100% locally in your browser; zero patient data is uploaded or transmitted.</strong></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div><strong>MedChronOrbit</strong> · <span>Browser-local DRAFT medical chronology workbench — 100% in your browser.</span></div>
+    <div class="footer-links">
+      <a href="index.html#tool">Open the tool</a>
+      <a href="faq.html">FAQ</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="https://runlocaltools.com/">RunLocalTools — more private browser tools</a>
+    </div>
+  </div>
+  <div class="container">
+    <p class="footer-note">DRAFT medical chronology workbench — not legal advice, medical opinion, or HIPAA-certified EHR/BAA service. Everything runs 100% locally in your browser; zero patient data is uploaded or transmitted. MedChronOrbit is independent and not affiliated with any EHR vendor, claims platform or medical association. CPT® is a registered trademark of the American Medical Association.</p>
+  </div>
+  <div class="container footer-network">
+    <span>More free local tools by <a href="https://runlocaltools.com/">RunLocalTools</a>:</span>
+    <a href="https://snipbg.runlocaltools.com/">SnipBG</a>
+    <a href="https://textorbit.runlocaltools.com/">TextOrbit</a>
+    <a href="https://signlane.runlocaltools.com/">SignLane</a>
+    <a href="https://saveimageas.runlocaltools.com/">Save Image As</a>
+    <a href="https://gridtosheet.runlocaltools.com/">GridToSheet</a>
+    <a href="https://waveorbit.runlocaltools.com/">WaveOrbit</a>
+    <a href="https://upscalenest.runlocaltools.com/">UpscaleNest</a>
+    <a href="https://invoorbit.runlocaltools.com/">InvoOrbit</a>
+    <a href="https://runlocaltools.com/PayAppOrbit/">PayAppOrbit</a>
+    <a href="https://runlocaltools.com/SDSOrbit/">SDSOrbit</a>
+    <a href="https://runlocaltools.com/SuperbillOrbit/">SuperbillOrbit</a>
+    <a href="https://runlocaltools.com/LeaseOrbit/">LeaseOrbit</a>
+    <a href="https://nutrilabelorbit.runlocaltools.com/">NutriLabelOrbit</a>
+  </div>
+</footer>
+</body>
+</html>
