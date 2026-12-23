@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.gumroad.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://api.gumroad.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
+<script src="assets/ga-init.js"></script>
 <title>FAQ — MedChronOrbit medical chronology workbench</title>
 <meta name="description" content="Answers about MedChronOrbit: local-only processing, PHI and HIPAA, timeline fields, cost and treatment-period totals, page citations, PDF export, Pro." />
 <link rel="canonical" href="https://medchronorbit.runlocaltools.com/faq.html" />
@@ -41,7 +42,7 @@
       "name": "Does MedChronOrbit upload my patient records or PHI?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Everything runs inside your browser tab. The page loads only its own files, there is no analytics or third-party script, and the Content-Security-Policy allows connections to this site plus Gumroad's license API (used only when you activate a Pro license). Records you reference are never opened, read or uploaded: when you use \"Record a local PDF filename\", only the file name is read into the document register. You can confirm this in your browser's DevTools Network tab — filling in the chronology and exporting a PDF sends no request."
+        "text": "No. Everything runs inside your browser tab: the page loads its own files plus, only after you press Accept, Google Analytics 4 for anonymous page views and button clicks (analytics storage is denied by default; no PHI is ever sent). The Content-Security-Policy allows connections to this site, Gumroad's license API (used only when you activate a Pro license) and the consented Google Analytics 4 endpoints. Records you reference are never opened, read or uploaded — when you use \"Record a local PDF filename\", only the file name is read into the document register. You can confirm this in your browser's DevTools Network tab — filling in the chronology and exporting a PDF sends no request."
       }
     },
     {
@@ -187,7 +188,7 @@
     <div class="disclaimer-inline"><strong>DRAFT medical chronology workbench — not legal advice, medical opinion, or HIPAA-certified EHR/BAA service. Everything runs 100% locally in your browser; zero patient data is uploaded or transmitted.</strong></div>
     <div class="faq-list">
       <details open><summary>Is MedChronOrbit legal advice, medical advice or a HIPAA-certified service?</summary><p>No. MedChronOrbit is a DRAFT medical chronology workbench — not legal advice, medical opinion, or HIPAA-certified EHR/BAA service. Everything runs 100% locally in your browser; zero patient data is uploaded or transmitted. A qualified legal nurse consultant, paralegal or attorney must review every entry against the cited record page before it is used in litigation, mediation or a claim.</p></details>
-      <details><summary>Does MedChronOrbit upload my patient records or PHI?</summary><p>No. Everything runs inside your browser tab. The page loads only its own files, there is no analytics or third-party script, and the Content-Security-Policy allows connections to this site plus Gumroad's license API (used only when you activate a Pro license). Records you reference are never opened, read or uploaded: when you use "Record a local PDF filename", only the file name is read into the document register. You can confirm this in your browser's DevTools Network tab — filling in the chronology and exporting a PDF sends no request.</p></details>
+      <details><summary>Does MedChronOrbit upload my patient records or PHI?</summary><p>No. Everything runs inside your browser tab: the page loads its own files plus, only after you press Accept, Google Analytics 4 for anonymous page views and button clicks (analytics storage is denied by default; no PHI is ever sent). The Content-Security-Policy allows connections to this site, Gumroad's license API (used only when you activate a Pro license) and the consented Google Analytics 4 endpoints. Records you reference are never opened, read or uploaded — when you use "Record a local PDF filename", only the file name is read into the document register. You can confirm this in your browser's DevTools Network tab — filling in the chronology and exporting a PDF sends no request.</p></details>
       <details><summary>What is a medical chronology?</summary><p>A medical chronology is a dated, chronological summary of a person's medical care compiled from the medical records — visits, imaging, surgery, therapy, prescriptions and costs — usually with a citation to the page each fact came from. Legal nurse consultants, paralegals, personal-injury firms and claims professionals use it to understand treatment and damages and to prepare for demand letters, depositions, mediation and trial.</p></details>
       <details><summary>What does each timeline entry contain?</summary><p>Date and optional time, visit type (ER, PT, Imaging, Surgery, Follow-up, Rx, Inpatient, Lab, Other), provider or clinician, facility, diagnosis / ICD-10 notes, procedure / CPT notes, cost in USD, PDF page reference, source document, an important star (★) and a summary.</p></details>
       <details><summary>How are total medical cost and treatment period calculated?</summary><p>Total medical cost is the sum of the Cost field across all timeline entries (blank fields count as zero). Visit count is the number of entries. Treatment period is the number of calendar days from the earliest dated entry to the latest dated entry, inclusive — for example the same day is 1 day. Cost by facility and cost by provider tables group the entries by the exact facility or provider text entered; entries with no facility or provider are grouped as "Unspecified". No claim is made that charges are reasonable, paid or owed.</p></details>
@@ -240,5 +241,6 @@
     <a href="https://stormorbit.runlocaltools.com/">StormOrbit</a>
   </div>
 </footer>
+<script src="assets/consent.js" defer></script>
 </body>
 </html>

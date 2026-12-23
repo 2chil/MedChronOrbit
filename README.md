@@ -4,7 +4,7 @@
 
 Live: https://medchronorbit.runlocaltools.com/
 
-MedChronOrbit is a free, static web tool for legal nurse consultants, paralegals, personal-injury / medical-malpractice firms and claims professionals. It assembles a structured DRAFT medical chronology — case summary, dated timeline entries with PDF page citations and costs, cost totals by facility and provider, treatment-gap detection, review flags and a source-document register — and exports a Letter-size vector PDF (cover, table of contents with page numbers, repeating table headers, disclaimer on every page, no watermark), CSV, Excel-friendly TSV and a JSON backup. Everything runs in the browser tab: no upload, no account, no analytics, no cookie, no third-party script.
+MedChronOrbit is a free, static web tool for legal nurse consultants, paralegals, personal-injury / medical-malpractice firms and claims professionals. It assembles a structured DRAFT medical chronology — case summary, dated timeline entries with PDF page citations and costs, cost totals by facility and provider, treatment-gap detection, review flags and a source-document register — and exports a Letter-size vector PDF (cover, table of contents with page numbers, repeating table headers, disclaimer on every page, no watermark), CSV, Excel-friendly TSV and a JSON backup. Everything runs in the browser tab: no upload, no account, no advertising and no cookie of its own. Optional Google Analytics 4 runs only after the visitor presses Accept (Consent Mode v2, denied by default) and sends anonymous page and button events only — never PHI.
 
 > **DRAFT medical chronology workbench — not legal advice, medical opinion, or HIPAA-certified EHR/BAA service. Everything runs 100% locally in your browser; zero patient data is uploaded or transmitted.**
 
@@ -23,14 +23,17 @@ MedChronOrbit is a free, static web tool for legal nurse consultants, paralegals
 
 ## Privacy
 
-The page loads only its own static files (`index.html`, `assets/style.css`, `assets/app.js`, `assets/vendor/pdf-lib.min.js`, `assets/og-image.png`, `assets/favicon.svg`). There is no API, no upload endpoint, no analytics and no third-party font. Every page declares a Content-Security-Policy with `connect-src 'self' https://api.gumroad.com` and `script-src 'self'` (the single external request is the optional Gumroad license-key check on Pro activation). JSON backups stay on the device and autosave (opt-in) uses IndexedDB database `medchronorbit`.
+The page loads its own static files (`index.html`, `assets/style.css`, `assets/app.js`, `assets/vendor/pdf-lib.min.js`, `assets/og-image.png`, `assets/favicon.svg`) plus `assets/ga-init.js` and `assets/consent.js`. There is no API, no upload endpoint and no third-party font. Every page declares a Content-Security-Policy with `script-src 'self' https://www.googletagmanager.com` and `connect-src 'self' https://api.gumroad.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://www.googletagmanager.com`. The only external requests are the optional Gumroad license-key check on Pro activation and — only after Accept — Google Analytics 4 (measurement ID `G-MP1WEGSGJN`; conversion events `pdf_export`, `pro_gate_click`, `pro_buy_click`, `pro_activate`; consent choice in `localStorage` key `medchronorbit_consent`; no PHI is ever sent). JSON backups stay on the device and autosave (opt-in) uses IndexedDB database `medchronorbit`.
 
 ## Files
 
 ```
 index.html                 landing + tool (6 tabs)
 about.html, faq.html, privacy.html, 404.html
+medical-chronology-template.html, medical-chronology-example.html, medical-chronology-software-free.html, how-to-make-a-medical-chronology.html
 assets/app.js              UI, statistics, filters, gap detection, PDF builder, CSV/TSV, JSON save/load, IndexedDB autosave
+assets/ga-init.js          Consent Mode v2 default + GA4 init (G-MP1WEGSGJN)
+assets/consent.js          cookie banner + footer Cookie settings
 assets/style.css
 assets/vendor/pdf-lib.min.js   pdf-lib 1.17.1 (MIT)
 assets/og-image.png       1200x630 social card

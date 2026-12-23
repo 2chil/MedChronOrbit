@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.gumroad.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://api.gumroad.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
+<script src="assets/ga-init.js"></script>
 <title>MedChronOrbit — Medical Chronology Builder, 100% Browser-Local</title>
 <meta name="description" content="Build a DRAFT medical chronology in your browser: dated entries, page citations, cost totals, CSV/TSV and vector PDF. Zero upload." />
 <link rel="canonical" href="https://medchronorbit.runlocaltools.com/" />
@@ -20,7 +21,7 @@
 <meta property="og:image:alt" content="MedChronOrbit — browser-local medical chronology workbench" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="MedChronOrbit — Medical Chronology Builder, 100% Browser-Local" />
-<meta name="twitter:description" content="DRAFT medical chronology workbench with dated entries, PDF page citations, cost tables and vector PDF — in your browser, zero upload, no tracking." />
+<meta name="twitter:description" content="DRAFT medical chronology workbench with dated entries, PDF page citations, cost tables and vector PDF — in your browser, zero upload, optional analytics only after consent." />
 <meta name="twitter:image" content="https://medchronorbit.runlocaltools.com/assets/og-image.png" />
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="assets/style.css" />
@@ -33,7 +34,7 @@
       "@id": "https://medchronorbit.runlocaltools.com/#website",
       "name": "MedChronOrbit",
       "url": "https://medchronorbit.runlocaltools.com/",
-      "description": "Free in-browser DRAFT medical chronology workbench — zero patient data is uploaded and nothing is tracked."
+      "description": "Free in-browser DRAFT medical chronology workbench — zero patient data is uploaded; optional Google Analytics 4 only after you accept."
     },
     {
       "@type": "WebApplication",
@@ -56,7 +57,7 @@
         "Letter-size vector PDF export built with pdf-lib: cover, table of contents, case summary, chronology table with repeating headers, cost tables, records and flags, disclaimer on every page, no watermark",
         "CSV and Excel-friendly TSV export, JSON save and restore, opt-in browser autosave (off by default)",
         "Pro ($19 one-time): unlimited saved cases in a local case library, custom firm header and logo, DOCX export, XLSX export and batch ZIP export",
-        "100% browser-local processing: no upload, no account, no analytics, no cookie"
+        "100% browser-local processing: no upload, no account, no PHI analytics; optional Google Analytics 4 only after consent"
       ]
     },
     {
@@ -71,7 +72,7 @@
         {
           "@type": "Question",
           "name": "Does MedChronOrbit upload patient records or PHI?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. Everything runs inside your browser tab. The page loads only its own files, the Content-Security-Policy allows connections to this site plus Gumroad's license API (used only when you activate a Pro license), and there is no analytics or third-party script. Records you reference are never opened, read or uploaded — only the file name and page range you type are stored locally." }
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Everything runs inside your browser tab: the page loads its own files plus, only after you press Accept, Google Analytics 4 for anonymous page views and button clicks (analytics storage is denied by default; no PHI is ever sent). The Content-Security-Policy allows connections to this site, Gumroad's license API (used only when you activate a Pro license) and the consented Google Analytics 4 endpoints. Records you reference are never opened, read or uploaded — only the file name and page range you type are stored locally." }
         },
         {
           "@type": "Question",
@@ -122,7 +123,7 @@
 
 <main id="top">
   <section class="hero container">
-    <div class="eyebrow"><span class="dot"></span> 100% browser-local · zero upload · no external tracking</div>
+    <div class="eyebrow"><span class="dot"></span> 100% browser-local · zero upload · analytics only after consent</div>
     <h1>Medical chronologies <span class="grad">without uploading patient records.</span></h1>
     <p class="lead">Legal nurse consultants, paralegals and personal-injury teams turn hundreds of pages of medical records into a dated, page-cited chronology. MedChronOrbit builds that structured DRAFT chronology — timeline entries with PDF page references, cost totals by facility and provider, treatment-gap detection and a Letter-size vector PDF — entirely in your browser, so PHI never leaves your machine.</p>
     <div class="trust-row">
@@ -464,7 +465,7 @@
       </div>
       <div class="step">
         <h3>Always · 100% local</h3>
-        <p>No account, no server upload, no analytics, no cookie. Autosave is off by default; switch it on to keep the draft in this browser's IndexedDB.</p>
+        <p>No account, no server upload, no advertising and no cookie of its own. Autosave is off by default; switch it on to keep the draft in this browser's IndexedDB. With your consent, Google Analytics 4 counts anonymous page visits and button clicks (denied by default; no PHI is sent).</p>
       </div>
     </div>
   </section>
@@ -509,13 +510,23 @@
     <h2>Frequently asked questions</h2>
     <div class="faq-list">
       <details open><summary>Is MedChronOrbit legal advice, medical advice or a HIPAA-certified service?</summary><p>No. MedChronOrbit is a DRAFT medical chronology workbench — not legal advice, medical opinion, or HIPAA-certified EHR/BAA service. Everything runs 100% locally in your browser; zero patient data is uploaded or transmitted. A qualified legal nurse consultant, paralegal or attorney must review every entry against the cited record before use.</p></details>
-      <details><summary>Does MedChronOrbit upload patient records or PHI?</summary><p>No. Everything runs inside your browser tab: the page loads only its own files, there is no analytics or third-party script, and the Content-Security-Policy allows connections to this site plus Gumroad's license API (used only when you activate a Pro license). Records you reference are never opened, read or uploaded — only the file name and page range you type are stored locally.</p></details>
+      <details><summary>Does MedChronOrbit upload patient records or PHI?</summary><p>No. Everything runs inside your browser tab: the page loads its own files plus, only after you press Accept, Google Analytics 4 for anonymous page views and button clicks (analytics storage is denied by default; no PHI is ever sent). The Content-Security-Policy allows connections to this site, Gumroad's license API (used only when you activate a Pro license) and the consented Google Analytics 4 endpoints. Records you reference are never opened, read or uploaded — only the file name and page range you type are stored locally.</p></details>
       <details><summary>What does each timeline entry contain?</summary><p>Date and optional time, visit type (ER, PT, Imaging, Surgery, Follow-up, Rx, Inpatient, Lab, Other), provider or clinician, facility, diagnosis / ICD-10 notes, procedure / CPT notes, cost, PDF page reference, source document, an important star and a summary.</p></details>
       <details><summary>How are total medical cost and treatment period calculated?</summary><p>Total medical cost is the sum of the Cost field across all timeline entries (blank fields count as zero). Visit count is the number of entries. Treatment period is the number of calendar days from the earliest dated entry to the latest dated entry, inclusive (for example the same day is 1 day). Cost by facility and cost by provider tables group the entries by the exact facility or provider text entered.</p></details>
       <details><summary>Is the exported PDF watermarked? Does it include page numbers?</summary><p>No watermark and unlimited free exports. The Letter-size vector PDF is built locally with pdf-lib and includes a cover page, a table of contents with page numbers, the case summary, the chronological timeline table with repeating headers, cost summary tables, the source record register, treatment gaps and flags, and the full disclaimer plus Page N of M on every page.</p></details>
       <details><summary>Is there a Pro plan?</summary><p>Yes. MedChronOrbit Pro is an optional one-time $19 lifetime license: unlimited saved cases in a local case library (free: 1 saved case), a custom firm header and logo on the PDF, DOCX export, XLSX export (Timeline, Cost by Facility and Cost by Provider sheets) and a batch ZIP (PDF + DOCX + XLSX + CSV + JSON for the current case). The free tool stays free. Buy it on Gumroad at <a href="https://2chil.gumroad.com/l/medchronorbit-pro" target="_blank" rel="noopener">2chil.gumroad.com/l/medchronorbit-pro</a>; open the Pro section and click “Already bought? Activate license”.</p></details>
     </div>
     <p class="small muted" style="margin-top:14px">More questions? See the <a href="faq.html">full FAQ</a>, <a href="about.html">about MedChronOrbit</a> or the <a href="privacy.html">privacy policy</a>.</p>
+  </section>
+  <!-- ============ GUIDES ============ -->
+  <section class="section container-narrow" id="guides">
+    <h2>Medical chronology guides</h2>
+    <ul>
+      <li><strong><a href="medical-chronology-template.html">Medical chronology template</a></strong> — case summary, timeline columns, cost tables, gaps, flags and the source-record register.</li>
+      <li><strong><a href="medical-chronology-example.html">Medical chronology example</a></strong> — an illustrative, fictional timeline showing page citations, costs and a treatment-gap flag.</li>
+      <li><strong><a href="medical-chronology-software-free.html">Free medical chronology software</a></strong> — what the browser-local tool includes, what Pro adds and what to look for in chronology software.</li>
+      <li><strong><a href="how-to-make-a-medical-chronology.html">How to make a medical chronology</a></strong> — a step-by-step walkthrough from case summary to export and review.</li>
+    </ul>
   </section>
 </main>
 
@@ -589,5 +600,6 @@
 <script src="assets/vendor/pdf-lib.min.js"></script>
 <script src="assets/pro.js"></script>
 <script src="assets/app.js"></script>
+<script src="assets/consent.js" defer></script>
 </body>
 </html>

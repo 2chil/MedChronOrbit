@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://api.gumroad.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
+<script src="assets/ga-init.js"></script>
+<title>How to Make a Medical Chronology — Step-by-Step | MedChronOrbit</title>
+<meta name="description" content="How to build a medical chronology: set up the case, register source PDFs, log dated entries with page citations and costs, check totals and gaps, then export." />
+<link rel="canonical" href="https://medchronorbit.runlocaltools.com/how-to-make-a-medical-chronology.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#070912" />
+<meta property="og:site_name" content="MedChronOrbit" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="How to Make a Medical Chronology — Step-by-Step | MedChronOrbit" />
+<meta property="og:description" content="How to build a medical chronology: set up the case, register source PDFs, log dated entries with page citations and costs, check totals and gaps, then export." />
+<meta property="og:url" content="https://medchronorbit.runlocaltools.com/how-to-make-a-medical-chronology.html" />
+<meta property="og:image" content="https://medchronorbit.runlocaltools.com/assets/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="MedChronOrbit — browser-local DRAFT medical chronology workbench" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="How to Make a Medical Chronology — Step-by-Step | MedChronOrbit" />
+<meta name="twitter:description" content="How to build a medical chronology: set up the case, register source PDFs, log dated entries with page citations and costs, check totals and gaps, then export." />
+<meta name="twitter:image" content="https://medchronorbit.runlocaltools.com/assets/og-image.png" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/style.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "How to Make a Medical Chronology — Step-by-Step | MedChronOrbit",
+      "url": "https://medchronorbit.runlocaltools.com/how-to-make-a-medical-chronology.html",
+      "description": "How to build a medical chronology: set up the case, register source PDFs, log dated entries with page citations and costs, check totals and gaps, then export.",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "MedChronOrbit",
+        "url": "https://medchronorbit.runlocaltools.com/"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "MedChronOrbit",
+        "applicationCategory": "BusinessApplication"
+      },
+      "breadcrumb": {
+        "@id": "https://medchronorbit.runlocaltools.com/how-to-make-a-medical-chronology.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://medchronorbit.runlocaltools.com/how-to-make-a-medical-chronology.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "MedChronOrbit",
+          "item": "https://medchronorbit.runlocaltools.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "How to make a medical chronology",
+          "item": "https://medchronorbit.runlocaltools.com/how-to-make-a-medical-chronology.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://medchronorbit.runlocaltools.com/how-to-make-a-medical-chronology.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is MedChronOrbit legal advice, medical advice or HIPAA-certified?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. MedChronOrbit is a DRAFT medical chronology workbench — not legal advice, medical opinion, or HIPAA-certified EHR/BAA service. Everything runs locally in your browser; zero patient data is uploaded or transmitted. A qualified person must review every entry against the cited record."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does MedChronOrbit upload patient records or PHI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Everything runs inside your browser tab. Records you reference are never opened, read or uploaded — only the file name and page range you type are stored locally. Optional Google Analytics 4 runs only after you press Accept and sends anonymous page and button events only, never PHI."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the first field to fill in a medical chronology?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start with the case summary — matter name, claim number, optional patient identifier, date of injury and report date — so the cover, header and preparer statement are complete when you export."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I enter the full diagnosis text?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use diagnosis / ICD-10 notes and procedure / CPT notes as code numbers only, with a short factual summary. Keep the detail in the cited record and let the page reference point to it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the chronology PDF have a watermark?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The Letter-size vector PDF is built locally with pdf-lib and has no watermark, with unlimited free exports."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="MedChronOrbit home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M10 54 H30 L38 30 L50 74 L60 44 L66 54 H90" fill="none" stroke="#0a0b1a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="50" cy="52" rx="42" ry="22" fill="none" stroke="#0a0b1a" stroke-width="5" transform="rotate(-16 50 52)"/></svg></span>
+      <span class="brand-word">Med<em>Chron</em>Orbit</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html#tool">Tool</a>
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#pro">Pro</a>
+      <a href="faq.html">FAQ</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="index.html#tool" class="nav-cta">Open the tool</a>
+    </nav>
+  </div>
+</header>
+<main class="page-body">
+  <div class="container-narrow">
+    <a class="back-link" href="index.html">← Back to MedChronOrbit</a>
+    <h1>How to Make a Medical Chronology</h1>
+    <p class="muted">Last verified 23 December 2026.</p>
+
+    <div class="prose-card" style="margin:14px 0 22px">
+<h2>Step 1 — Set up the case summary</h2>
+<p>Start with the matter: case or matter name, claim or file number, an optional patient identifier (initials or an ID work well), date of injury, report date, case type, jurisdiction, preparer, title, firm and scope notes. These fields print on the PDF cover and header, so fill them once and every export carries them.</p>
+
+<h2>Step 2 — Register the source records</h2>
+<p>List each medical-record PDF in the source-record register: document name, file name, document type, page range, date range and Bates or reference number. MedChronOrbit never opens, reads or uploads the PDF itself — it only stores the metadata you type, and gives you a button to record a local PDF filename into the register.</p>
+
+<h2>Step 3 — Build the dated timeline</h2>
+<p>Add one entry per dated encounter. Each entry has:</p>
+<ul>
+  <li>Date and optional time</li>
+  <li>Visit type — ER, PT, Imaging, Surgery, Follow-up, Rx, Inpatient, Lab, Other</li>
+  <li>Provider / clinician and facility</li>
+  <li>Diagnosis / ICD-10 notes and procedure / CPT notes (code numbers only)</li>
+  <li>Cost in USD</li>
+  <li>PDF page reference and source document</li>
+  <li>An important star and a short summary</li>
+</ul>
+<p>Entries sort by date automatically. Keep the summary factual and cite the page where each fact was found.</p>
+
+<h2>Step 4 — Check totals, filters and cost tables</h2>
+<p>MedChronOrbit shows total medical cost, visit count and the treatment period in days (calendar days from the earliest dated entry to the latest, inclusive), plus cost-by-facility and cost-by-provider tables. Filter by visit type, facility, search text or starred entries to review one provider or period at a time.</p>
+
+<h2>Step 5 — Review gaps and add flags</h2>
+<p>Set a treatment-gap threshold: MedChronOrbit flags any interval between consecutive dated entries longer than the threshold. Review each gap and record a manual flag where needed — treatment gap, missing record, contradiction or verification item — and mark it open or reviewed.</p>
+
+<h2>Step 6 — Export and have it reviewed</h2>
+<p>Export the Letter-size vector PDF (cover, table of contents, case summary, timeline with repeating headers, cost tables, source records, gaps and flags, preparer statement and signatures, disclaimer, page numbers) or CSV / TSV for analysis. Pro adds DOCX, XLSX, a firm header and logo, unlimited saved cases and a batch ZIP. A qualified legal nurse consultant, paralegal or attorney should check every entry against the cited record before use.</p>
+
+<h2>Tips for reliable page citations</h2>
+<ul>
+  <li>Register each record with its exact file name and page range before logging entries.</li>
+  <li>Record the page number on the entry itself, not only in the summary text.</li>
+  <li>Keep one source document per column reference so reviewers can check quickly.</li>
+  <li>Star entries that are central to the chronology so you can filter to them.</li>
+</ul>
+    </div>
+
+    <div class="disclaimer-inline"><strong>DRAFT medical chronology workbench — not legal advice, medical opinion, or HIPAA-certified EHR/BAA service. Everything runs 100% locally in your browser; zero patient data is uploaded or transmitted.</strong></div>
+
+    <h2 id="faq">Frequently asked questions</h2>
+<div class="faq-list">
+<details open><summary>Is MedChronOrbit legal advice, medical advice or HIPAA-certified?</summary><p>No. MedChronOrbit is a DRAFT medical chronology workbench — not legal advice, medical opinion, or HIPAA-certified EHR/BAA service. Everything runs locally in your browser; zero patient data is uploaded or transmitted. A qualified person must review every entry against the cited record.</p></details>
+<details><summary>Does MedChronOrbit upload patient records or PHI?</summary><p>No. Everything runs inside your browser tab. Records you reference are never opened, read or uploaded — only the file name and page range you type are stored locally. Optional Google Analytics 4 runs only after you press Accept and sends anonymous page and button events only, never PHI.</p></details>
+<details><summary>What is the first field to fill in a medical chronology?</summary><p>Start with the case summary — matter name, claim number, optional patient identifier, date of injury and report date — so the cover, header and preparer statement are complete when you export.</p></details>
+<details><summary>Should I enter the full diagnosis text?</summary><p>Use diagnosis / ICD-10 notes and procedure / CPT notes as code numbers only, with a short factual summary. Keep the detail in the cited record and let the page reference point to it.</p></details>
+<details><summary>Does the chronology PDF have a watermark?</summary><p>No. The Letter-size vector PDF is built locally with pdf-lib and has no watermark, with unlimited free exports.</p></details>
+</div>
+
+    <p class="small muted">Related: <a href="medical-chronology-template.html">Medical chronology template</a> · <a href="medical-chronology-example.html">Medical chronology example</a> · <a href="medical-chronology-software-free.html">Free medical chronology software</a> · <a href="faq.html">MedChronOrbit FAQ</a></p>
+    <p style="margin-top:22px"><a class="btn-primary" href="index.html#tool">Open the free medical chronology builder</a> <a class="btn-secondary" href="index.html#how">How it works</a></p>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div><strong>MedChronOrbit</strong> · <span>Browser-local DRAFT medical chronology workbench — 100% in your browser.</span></div>
+    <div class="footer-links">
+      <a href="index.html#tool">Open the tool</a>
+      <a href="faq.html">FAQ</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="https://runlocaltools.com/">RunLocalTools — more private browser tools</a>
+    </div>
+  </div>
+  <div class="container">
+    <p class="footer-note">DRAFT medical chronology workbench — not legal advice, medical opinion, or HIPAA-certified EHR/BAA service. Everything runs 100% locally in your browser; zero patient data is uploaded or transmitted. MedChronOrbit is independent and not affiliated with any EHR vendor, claims platform or medical association. CPT® is a registered trademark of the American Medical Association.</p>
+  </div>
+  <div class="container footer-network">
+    <span>More free local tools by <a href="https://runlocaltools.com/">RunLocalTools</a>:</span>
+    <a href="https://snipbg.runlocaltools.com/">SnipBG</a>
+    <a href="https://textorbit.runlocaltools.com/">TextOrbit</a>
+    <a href="https://signlane.runlocaltools.com/">SignLane</a>
+    <a href="https://saveimageas.runlocaltools.com/">Save Image As</a>
+    <a href="https://gridtosheet.runlocaltools.com/">GridToSheet</a>
+    <a href="https://waveorbit.runlocaltools.com/">WaveOrbit</a>
+    <a href="https://upscalenest.runlocaltools.com/">UpscaleNest</a>
+    <a href="https://invoorbit.runlocaltools.com/">InvoOrbit</a>
+    <a href="https://payapporbit.runlocaltools.com/">PayAppOrbit</a>
+    <a href="https://sdsorbit.runlocaltools.com/">SDSOrbit</a>
+    <a href="https://superbillorbit.runlocaltools.com/">SuperbillOrbit</a>
+    <a href="https://leaseorbit.runlocaltools.com/">LeaseOrbit</a>
+    <a href="https://nutrilabelorbit.runlocaltools.com/">NutriLabelOrbit</a>
+    <a href="https://esaorbit.runlocaltools.com/">EsaOrbit</a>
+    <a href="https://stormorbit.runlocaltools.com/">StormOrbit</a>
+  </div>
+</footer>
+<script src="assets/consent.js" defer></script>
+</body>
+</html>

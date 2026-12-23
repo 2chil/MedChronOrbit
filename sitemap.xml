@@ -7,16 +7,40 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://medchronorbit.runlocaltools.com/faq.html</loc>
+    <loc>https://medchronorbit.runlocaltools.com/medical-chronology-template.html</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://medchronorbit.runlocaltools.com/medical-chronology-example.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://medchronorbit.runlocaltools.com/medical-chronology-software-free.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://medchronorbit.runlocaltools.com/how-to-make-a-medical-chronology.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://medchronorbit.runlocaltools.com/faq.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://medchronorbit.runlocaltools.com/about.html</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://medchronorbit.runlocaltools.com/privacy.html</loc>

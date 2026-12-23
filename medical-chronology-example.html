@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://api.gumroad.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
+<script src="assets/ga-init.js"></script>
+<title>Medical Chronology Example — Dated, Page-Cited Entries | MedChronOrbit</title>
+<meta name="description" content="An illustrative medical chronology example: a fictional timeline with page citations, costs, ICD-10/CPT notes and a treatment-gap flag, showing how to format a DRAFT." />
+<link rel="canonical" href="https://medchronorbit.runlocaltools.com/medical-chronology-example.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#070912" />
+<meta property="og:site_name" content="MedChronOrbit" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Medical Chronology Example — Dated, Page-Cited Entries | MedChronOrbit" />
+<meta property="og:description" content="An illustrative medical chronology example: a fictional timeline with page citations, costs, ICD-10/CPT notes and a treatment-gap flag, showing how to format a DRAFT." />
+<meta property="og:url" content="https://medchronorbit.runlocaltools.com/medical-chronology-example.html" />
+<meta property="og:image" content="https://medchronorbit.runlocaltools.com/assets/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="MedChronOrbit — browser-local DRAFT medical chronology workbench" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Medical Chronology Example — Dated, Page-Cited Entries | MedChronOrbit" />
+<meta name="twitter:description" content="An illustrative medical chronology example: a fictional timeline with page citations, costs, ICD-10/CPT notes and a treatment-gap flag, showing how to format a DRAFT." />
+<meta name="twitter:image" content="https://medchronorbit.runlocaltools.com/assets/og-image.png" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/style.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Medical Chronology Example — Dated, Page-Cited Entries | MedChronOrbit",
+      "url": "https://medchronorbit.runlocaltools.com/medical-chronology-example.html",
+      "description": "An illustrative medical chronology example: a fictional timeline with page citations, costs, ICD-10/CPT notes and a treatment-gap flag, showing how to format a DRAFT.",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "MedChronOrbit",
+        "url": "https://medchronorbit.runlocaltools.com/"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "MedChronOrbit",
+        "applicationCategory": "BusinessApplication"
+      },
+      "breadcrumb": {
+        "@id": "https://medchronorbit.runlocaltools.com/medical-chronology-example.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://medchronorbit.runlocaltools.com/medical-chronology-example.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "MedChronOrbit",
+          "item": "https://medchronorbit.runlocaltools.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Medical chronology example",
+          "item": "https://medchronorbit.runlocaltools.com/medical-chronology-example.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://medchronorbit.runlocaltools.com/medical-chronology-example.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is MedChronOrbit legal advice, medical advice or HIPAA-certified?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. MedChronOrbit is a DRAFT medical chronology workbench — not legal advice, medical opinion, or HIPAA-certified EHR/BAA service. Everything runs locally in your browser; zero patient data is uploaded or transmitted. A qualified person must review every entry against the cited record."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does MedChronOrbit upload patient records or PHI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Everything runs inside your browser tab. Records you reference are never opened, read or uploaded — only the file name and page range you type are stored locally. Optional Google Analytics 4 runs only after you press Accept and sends anonymous page and button events only, never PHI."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the sample data real?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The example is fictional and illustrative only, including the providers, facilities and code numbers. It is meant to show the structure of a DRAFT chronology."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does treatment-gap detection work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MedChronOrbit compares consecutive dated entries and flags any interval longer than the threshold you set. You can then mark it reviewed or add a review flag for a missing record."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I export this structure to Excel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. CSV and Excel-friendly TSV are free; MedChronOrbit Pro adds an XLSX workbook with Timeline, Cost by Facility and Cost by Provider sheets."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="MedChronOrbit home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M10 54 H30 L38 30 L50 74 L60 44 L66 54 H90" fill="none" stroke="#0a0b1a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="50" cy="52" rx="42" ry="22" fill="none" stroke="#0a0b1a" stroke-width="5" transform="rotate(-16 50 52)"/></svg></span>
+      <span class="brand-word">Med<em>Chron</em>Orbit</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html#tool">Tool</a>
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#pro">Pro</a>
+      <a href="faq.html">FAQ</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="index.html#tool" class="nav-cta">Open the tool</a>
+    </nav>
+  </div>
+</header>
+<main class="page-body">
+  <div class="container-narrow">
+    <a class="back-link" href="index.html">← Back to MedChronOrbit</a>
+    <h1>Medical Chronology Example</h1>
+    <p class="muted">Last verified 23 December 2026.</p>
+
+    <div class="prose-card" style="margin:14px 0 22px">
+<h2>Illustrative example — fictional data</h2>
+<p>The entries below are a made-up example created to show the format. No real patient, provider or facility is represented, and the code numbers are illustrative — verify codes against your own coding reference.</p>
+<table class="page-table">
+  <thead><tr><th>Date</th><th>Visit type</th><th>Provider / facility</th><th>Notes (code numbers only)</th><th>Cost</th><th>Page</th><th>Summary</th></tr></thead>
+  <tbody>
+    <tr><td>2025-03-04</td><td>ER</td><td>A. Rivera, MD · Example General Hospital</td><td>ICD-10 M54.5 · CPT 99284</td><td>$2,450.00</td><td>14</td><td>ED visit after lifting injury; lumbar pain; discharged with medication</td></tr>
+    <tr><td>2025-03-19</td><td>Imaging</td><td>Example Imaging Center</td><td>CPT 72148</td><td>$1,180.00</td><td>41</td><td>Lumbar spine MRI — disc herniation reported</td></tr>
+    <tr><td>2025-04-02</td><td>Follow-up</td><td>J. Park, MD · Example Orthopedics</td><td>ICD-10 M54.5 · CPT 99213</td><td>$320.00</td><td>52</td><td>Orthopedic consult; surgery recommended</td></tr>
+    <tr><td>2025-04-22</td><td>Surgery</td><td>J. Park, MD · Example General Hospital</td><td>—</td><td>$18,900.00</td><td>77</td><td>Lumbar procedure performed; no complications noted</td></tr>
+    <tr><td>2025-05-06</td><td>Follow-up</td><td>J. Park, MD · Example Orthopedics</td><td>CPT 99213</td><td>$145.00</td><td>96</td><td>Post-op visit; healing as expected</td></tr>
+    <tr><td>2025-06-10</td><td>PT</td><td>Example Physical Therapy</td><td>CPT 97110</td><td>$210.00</td><td>112</td><td>Physical therapy session; improved range of motion</td></tr>
+  </tbody>
+</table>
+
+<h2>What the numbers show</h2>
+<ul>
+  <li><strong>Visit count:</strong> 6 entries</li>
+  <li><strong>Total medical cost:</strong> $23,205.00</li>
+  <li><strong>Treatment period:</strong> 2025-03-04 to 2025-06-10 — 99 calendar days inclusive</li>
+  <li><strong>Cost by facility:</strong> Example General Hospital $21,350.00; Example Imaging Center $1,180.00; Example Orthopedics $465.00; Example Physical Therapy $210.00</li>
+</ul>
+
+<h2>How a treatment gap is flagged</h2>
+<p>With a gap threshold of 30 days, the interval between the 2025-05-06 follow-up and the 2025-06-10 physical therapy session (35 days) is flagged automatically as a treatment gap. The reviewer decides whether it is explained by the record or needs a missing-record flag.</p>
+
+<h2>Why the page citation column matters</h2>
+<p>Each row carries the page reference where the entry was found (for example page 14 of the ER record). In MedChronOrbit, the source document is registered separately with its file name, type and page range — the PDF itself is never opened, read or uploaded — and every entry cites the document and page.</p>
+
+<h2>Formatting tips</h2>
+<ul>
+  <li>Use one row per dated encounter and keep the summary factual.</li>
+  <li>Write code numbers only in the diagnosis / procedure columns; do not reproduce long report text.</li>
+  <li>Enter cost as a plain number so totals and cost-by-facility tables stay accurate.</li>
+  <li>Mark key entries with the important star so you can filter to them later.</li>
+</ul>
+    </div>
+
+    <div class="disclaimer-inline"><strong>DRAFT medical chronology workbench — not legal advice, medical opinion, or HIPAA-certified EHR/BAA service. Everything runs 100% locally in your browser; zero patient data is uploaded or transmitted.</strong></div>
+
+    <h2 id="faq">Frequently asked questions</h2>
+<div class="faq-list">
+<details open><summary>Is MedChronOrbit legal advice, medical advice or HIPAA-certified?</summary><p>No. MedChronOrbit is a DRAFT medical chronology workbench — not legal advice, medical opinion, or HIPAA-certified EHR/BAA service. Everything runs locally in your browser; zero patient data is uploaded or transmitted. A qualified person must review every entry against the cited record.</p></details>
+<details><summary>Does MedChronOrbit upload patient records or PHI?</summary><p>No. Everything runs inside your browser tab. Records you reference are never opened, read or uploaded — only the file name and page range you type are stored locally. Optional Google Analytics 4 runs only after you press Accept and sends anonymous page and button events only, never PHI.</p></details>
+<details><summary>Is the sample data real?</summary><p>No. The example is fictional and illustrative only, including the providers, facilities and code numbers. It is meant to show the structure of a DRAFT chronology.</p></details>
+<details><summary>How does treatment-gap detection work?</summary><p>MedChronOrbit compares consecutive dated entries and flags any interval longer than the threshold you set. You can then mark it reviewed or add a review flag for a missing record.</p></details>
+<details><summary>Can I export this structure to Excel?</summary><p>Yes. CSV and Excel-friendly TSV are free; MedChronOrbit Pro adds an XLSX workbook with Timeline, Cost by Facility and Cost by Provider sheets.</p></details>
+</div>
+
+    <p class="small muted">Related: <a href="medical-chronology-template.html">Medical chronology template</a> · <a href="medical-chronology-software-free.html">Free medical chronology software</a> · <a href="how-to-make-a-medical-chronology.html">How to make a medical chronology</a> · <a href="faq.html">MedChronOrbit FAQ</a></p>
+    <p style="margin-top:22px"><a class="btn-primary" href="index.html#tool">Open the free medical chronology builder</a> <a class="btn-secondary" href="index.html#how">How it works</a></p>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div><strong>MedChronOrbit</strong> · <span>Browser-local DRAFT medical chronology workbench — 100% in your browser.</span></div>
+    <div class="footer-links">
+      <a href="index.html#tool">Open the tool</a>
+      <a href="faq.html">FAQ</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="https://runlocaltools.com/">RunLocalTools — more private browser tools</a>
+    </div>
+  </div>
+  <div class="container">
+    <p class="footer-note">DRAFT medical chronology workbench — not legal advice, medical opinion, or HIPAA-certified EHR/BAA service. Everything runs 100% locally in your browser; zero patient data is uploaded or transmitted. MedChronOrbit is independent and not affiliated with any EHR vendor, claims platform or medical association. CPT® is a registered trademark of the American Medical Association.</p>
+  </div>
+  <div class="container footer-network">
+    <span>More free local tools by <a href="https://runlocaltools.com/">RunLocalTools</a>:</span>
+    <a href="https://snipbg.runlocaltools.com/">SnipBG</a>
+    <a href="https://textorbit.runlocaltools.com/">TextOrbit</a>
+    <a href="https://signlane.runlocaltools.com/">SignLane</a>
+    <a href="https://saveimageas.runlocaltools.com/">Save Image As</a>
+    <a href="https://gridtosheet.runlocaltools.com/">GridToSheet</a>
+    <a href="https://waveorbit.runlocaltools.com/">WaveOrbit</a>
+    <a href="https://upscalenest.runlocaltools.com/">UpscaleNest</a>
+    <a href="https://invoorbit.runlocaltools.com/">InvoOrbit</a>
+    <a href="https://payapporbit.runlocaltools.com/">PayAppOrbit</a>
+    <a href="https://sdsorbit.runlocaltools.com/">SDSOrbit</a>
+    <a href="https://superbillorbit.runlocaltools.com/">SuperbillOrbit</a>
+    <a href="https://leaseorbit.runlocaltools.com/">LeaseOrbit</a>
+    <a href="https://nutrilabelorbit.runlocaltools.com/">NutriLabelOrbit</a>
+    <a href="https://esaorbit.runlocaltools.com/">EsaOrbit</a>
+    <a href="https://stormorbit.runlocaltools.com/">StormOrbit</a>
+  </div>
+</footer>
+<script src="assets/consent.js" defer></script>
+</body>
+</html>

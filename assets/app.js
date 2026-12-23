@@ -1,11 +1,11 @@
 /* MedChronOrbit — 100% browser-local DRAFT medical chronology workbench.
-   No network calls: all data stays in this browser tab / IndexedDB. */
+   All data stays in this browser tab / IndexedDB; no upload endpoint. Optional Google Analytics 4 only after consent. */
 (function () {
   'use strict';
 
   const DISCLAIMER = 'DRAFT medical chronology workbench — not legal advice, medical opinion, or HIPAA-certified EHR/BAA service. Everything runs 100% locally in your browser; zero patient data is uploaded or transmitted.';
   const HIPAA_NOTE = 'Not a HIPAA-certified EHR and no business associate agreement (BAA) is offered: no server is involved and patient data is never transmitted. CPT® is a registered trademark of the American Medical Association — enter CPT code numbers only; descriptions are not reproduced. ICD-10-CM is public.';
-  const LOCAL_NOTE = '100% browser-local: nothing you type or reference is sent to any server. There is no account, no analytics, no advertising and no cookie.';
+  const LOCAL_NOTE = '100% browser-local: nothing you type or reference is sent to any server. There is no account and no advertising; analytics only with your consent and never PHI.';
   const APP_VERSION = 'medchronorbit-v1';
 
   const VISIT_TYPES = ['ER', 'PT', 'Imaging', 'Surgery', 'Follow-up', 'Rx', 'Inpatient', 'Lab', 'Other'];
@@ -1142,6 +1142,7 @@
     try {
       const bytes = await buildPdf();
       downloadBlob(new Blob([bytes], { type: 'application/pdf' }), exportBaseName() + '-DRAFT.pdf');
+      track('pdf_export', { kind: 'chronology', pro: isPro() });
       toast('DRAFT chronology PDF downloaded (built in your browser).');
     } catch (e) {
       toast('Could not build the PDF: ' + (e && e.message ? e.message : 'unknown error'), true);
@@ -1522,6 +1523,7 @@
     try {
       const bytes = await buildDocxBytes();
       downloadBlob(new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }), exportBaseName() + '-DRAFT.docx');
+      track('pdf_export', { kind: 'docx', pro: true });
       toast('DOCX export downloaded.');
     } catch (e) {
       toast('Could not build the DOCX: ' + (e && e.message ? e.message : 'unknown error'), true);
@@ -1535,6 +1537,7 @@
     try {
       const bytes = await buildXlsxBytes();
       downloadBlob(new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), exportBaseName() + '-DRAFT.xlsx');
+      track('pdf_export', { kind: 'xlsx', pro: true });
       toast('XLSX export downloaded.');
     } catch (e) {
       toast('Could not build the XLSX: ' + (e && e.message ? e.message : 'unknown error'), true);
@@ -1561,6 +1564,7 @@
         { name: base + '.json', data: enc.encode(json) }
       ]);
       downloadBlob(new Blob([zip], { type: 'application/zip' }), 'medchronorbit-' + slug(state.caseInfo.caseName || state.caseInfo.claimNumber || 'case') + '-exports.zip');
+      track('pdf_export', { kind: 'batch_zip', pro: true });
       toast('Case ZIP downloaded — PDF, DOCX, XLSX, CSV and JSON.');
     } catch (e) {
       toast('Could not build the case ZIP: ' + (e && e.message ? e.message : 'unknown error'), true);

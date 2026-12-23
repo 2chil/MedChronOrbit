@@ -3,23 +3,24 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.gumroad.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://api.gumroad.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
+<script src="assets/ga-init.js"></script>
 <title>Privacy policy — MedChronOrbit</title>
-<meta name="description" content="MedChronOrbit privacy policy: 100% browser-local processing, no upload, no analytics, no cookies, no third-party scripts. Autosave is off by default." />
+<meta name="description" content="MedChronOrbit privacy policy: 100% browser-local, no upload; PHI stays in your browser. Optional Google Analytics 4 only after consent. Autosave off by default." />
 <link rel="canonical" href="https://medchronorbit.runlocaltools.com/privacy.html" />
 <meta name="robots" content="index, follow" />
 <meta name="theme-color" content="#070912" />
 <meta property="og:site_name" content="MedChronOrbit" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Privacy policy — MedChronOrbit" />
-<meta property="og:description" content="MedChronOrbit privacy policy: 100% browser-local processing, no upload, no analytics, no cookies, no third-party scripts. Autosave is off by default." />
+<meta property="og:description" content="MedChronOrbit privacy policy: 100% browser-local, no upload; PHI stays in your browser. Optional Google Analytics 4 only after consent. Autosave off by default." />
 <meta property="og:url" content="https://medchronorbit.runlocaltools.com/privacy.html" />
 <meta property="og:image" content="https://medchronorbit.runlocaltools.com/assets/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Privacy policy — MedChronOrbit" />
-<meta name="twitter:description" content="MedChronOrbit privacy policy: 100% browser-local processing, no upload, no analytics, no cookies, no third-party scripts. Autosave is off by default." />
+<meta name="twitter:description" content="MedChronOrbit privacy policy: 100% browser-local, no upload; PHI stays in your browser. Optional Google Analytics 4 only after consent. Autosave off by default." />
 <meta name="twitter:image" content="https://medchronorbit.runlocaltools.com/assets/og-image.png" />
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="assets/style.css" />
@@ -50,7 +51,7 @@
     <p class="muted">Last updated: 23 December 2026</p>
 
     <div class="prose-card" style="margin:14px 0 22px">
-      <strong>Short version:</strong> MedChronOrbit runs entirely in your browser. What you type is never sent to a server. There is no account, no analytics, no advertising, no cookie and no third-party script. Drafts are stored only on your device — and only if you switch autosave on, because it is off by default. You can erase everything at any time with the Clear button or your browser's site-data controls.
+      <strong>Short version:</strong> MedChronOrbit runs entirely in your browser. What you type is never sent to a server. There is no account and no advertising. With your consent we use Google Analytics 4 for anonymous page views and button clicks only (denied by default — see <a href="#cookies">Cookies, analytics and Consent Mode v2</a>). Drafts are stored only on your device — and only if you switch autosave on, because it is off by default. You can erase everything at any time with the Clear button or your browser's site-data controls.
     </div>
 
     <h2>What MedChronOrbit processes, and where</h2>
@@ -66,23 +67,26 @@
     </table>
 
     <h2>What is transmitted</h2>
-    <p>Nothing you enter is transmitted. The page loads only its own static files from this site: HTML pages, <code>assets/style.css</code>, <code>assets/app.js</code>, <code>assets/vendor/pdf-lib.min.js</code>, <code>assets/og-image.png</code> and <code>assets/favicon.svg</code>. To enforce this, every page declares a Content-Security-Policy with <code>connect-src 'self' https://api.gumroad.com</code>, <code>script-src 'self'</code> and <code>default-src 'self'</code>, so the browser refuses any request to another host. The single exception is Gumroad's license API, called only when you click “Activate license” in the Pro section (or during a 7-day re-check of an active license) to verify your license key; your chronology data is never sent. There is no analytics tag, no advertising script, no pixel and no third-party font.</p>
-    <p>You can verify this yourself: open your browser's developer tools → Network tab, reload the page, then fill in the chronology or click Download chronology PDF — all requests go to this site only, and generating the PDF makes no request at all. The only optional external request is the license check with <code>api.gumroad.com</code> when you activate a Pro license.</p>
+    <p><strong>Nothing you enter is transmitted.</strong> The page loads its own static files from this site (HTML pages, <code>assets/style.css</code>, <code>assets/app.js</code>, <code>assets/vendor/pdf-lib.min.js</code>, <code>assets/og-image.png</code>, <code>assets/favicon.svg</code>) plus, if you accept analytics cookies, the consented Google Analytics 4 tag described below. Every page declares a Content-Security-Policy with <code>script-src 'self' https://www.googletagmanager.com</code>, <code>connect-src 'self' https://api.gumroad.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://www.googletagmanager.com</code> and <code>default-src 'self'</code>, so the browser refuses any request to another host. Gumroad's license API is called only when you click “Activate license” in the Pro section (or during a 7-day re-check of an active license) to verify your license key; your chronology data is never sent. There is no advertising script, no pixel and no third-party font.</p>
+    <p>You can verify this yourself: open your browser's developer tools → Network tab, reload the page, then fill in the chronology or click Download chronology PDF — every request goes to this site only, and generating the PDF makes no request at all. The only optional external requests are the license check with <code>api.gumroad.com</code> when you activate a Pro license, and — only after you press <strong>Accept</strong> — the Google Analytics 4 tag (<code>googletagmanager.com/gtag/js</code>, measurement requests to <code>*.google-analytics.com</code>).</p>
 
     <h2>HIPAA and protected health information</h2>
-    <p>MedChronOrbit is not a HIPAA-certified electronic health record and does not create a HIPAA business associate agreement (BAA). Because no server is involved and nothing is transmitted, the patient information you enter does not leave your device through this tool; how you secure your device, your downloads and any file you choose to share is up to you. Medical records can include especially sensitive mental-health or substance-use information — enter only what your work requires, and prefer a patient identifier such as initials or a claim ID rather than a full name where possible.</p>
+    <p>MedChronOrbit is not a HIPAA-certified electronic health record and does not create a HIPAA business associate agreement (BAA). Because no server is involved and nothing you enter is transmitted, the patient information you enter does not leave your device through this tool; the optional analytics described below send only anonymous page and button events, never client or clinical data. How you secure your device, your downloads and any file you choose to share is up to you. Medical records can include especially sensitive mental-health or substance-use information — enter only what your work requires, and prefer a patient identifier such as initials or a claim ID rather than a full name where possible.</p>
 
     <h2>Hosting</h2>
     <p>This site is hosted as a static site on GitHub Pages. Like any web server, GitHub may record standard access logs (IP address, browser user agent, requested file) for the files the page loads. That applies to every website you visit and does not include anything you type into MedChronOrbit.</p>
 
-    <h2>Cookies and tracking</h2>
-    <p>MedChronOrbit sets no cookies, loads no tracking script and performs no cross-site or behavioral advertising. Only the local storage uses described above exist.</p>
+    <h2 id="cookies">Cookies, analytics and Consent Mode v2</h2>
+    <p>MedChronOrbit uses <strong>Google Analytics 4</strong> (measurement ID <code>G-MP1WEGSGJN</code>) only to understand how many people visit the pages and which buttons are used — never to see what is typed into the chronology. Google Consent Mode v2 is set to <strong>denied</strong> by default (<code>analytics_storage: denied</code>, plus ad storage, ad user data and ad personalization set to denied). Nothing is measured until you press <strong>Accept</strong> in the cookie banner; if you decline, no analytics cookies are set.</p>
+    <p>If you accept, Google Analytics sets first-party cookies (<code>_ga</code>, <code>_ga_*</code>) and records page views and a small set of anonymous events — <code>pdf_export</code>, <code>pro_gate_click</code>, <code>pro_buy_click</code> and <code>pro_activate</code> — with non-sensitive parameters such as the document kind, the Pro feature name and the activation result. <strong>No protected health information (PHI) is ever sent to Google:</strong> patient identifiers, dates of injury, diagnoses, ICD-10 / CPT notes, providers, facilities, costs, page references, license key and email are never included in any analytics event, and the analytics tag cannot read the form fields.</p>
+    <p>Your choice is stored in your browser's <code>localStorage</code> under <code>medchronorbit_consent</code> (<code>granted</code> or <code>denied</code>). You can change or withdraw it at any time with the <strong>Cookie settings</strong> link in the footer. Google's handling of data is described in the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>.</p>
 
     <h2>Your control</h2>
     <ul>
       <li><strong>Clear</strong> in the toolbar deletes the autosaved draft from this browser.</li>
       <li>Switching "Autosave in this browser" off removes the stored draft and stops further storage.</li>
       <li>Your browser's site-data settings can remove IndexedDB and localStorage for this site at any time.</li>
+      <li>Change or withdraw analytics consent at any time with the <strong>Cookie settings</strong> link in the footer, or clear the analytics cookies in your browser's site-data controls.</li>
       <li>Because nothing is sent to us, there is no server-side copy to delete.</li>
     </ul>
 
@@ -132,5 +136,6 @@
     <a href="https://stormorbit.runlocaltools.com/">StormOrbit</a>
   </div>
 </footer>
+<script src="assets/consent.js" defer></script>
 </body>
 </html>

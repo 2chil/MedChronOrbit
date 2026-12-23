@@ -103,13 +103,17 @@ def static_checks():
     check("old runlocaltools.com/MedChronOrbit/ path redirects to medchronorbit subdomain", stop == 200 and finallp.rstrip("/") == LIVE.rstrip("/"), (stop, finallp))
 
     for p in ["about.html", "faq.html", "privacy.html", "404.html", "robots.txt", "sitemap.xml", "THIRD_PARTY_LICENSES.md", "README.md",
-              "assets/style.css", "assets/app.js", "assets/vendor/pdf-lib.min.js", "assets/og-image.png", "assets/favicon.svg"]:
+              "medical-chronology-template.html", "medical-chronology-example.html", "medical-chronology-software-free.html", "how-to-make-a-medical-chronology.html",
+              "assets/style.css", "assets/app.js", "assets/pro.js", "assets/consent.js", "assets/ga-init.js", "assets/vendor/pdf-lib.min.js", "assets/og-image.png", "assets/favicon.svg"]:
         st, b, _ = http_get(LIVE + p)
         check("live static 200: " + p, st == 200 and len(b) > 0, st)
 
     st, sm, _ = http_get(LIVE + "sitemap.xml")
     smt = sm.decode("utf-8", "ignore")
-    check("live sitemap 4 URLs", smt.count("<loc>") == 4 and CANON in smt)
+    check("live sitemap 8 URLs", smt.count("<loc>") == 8 and CANON in smt)
+    for u in [CANON + "medical-chronology-template.html", CANON + "medical-chronology-example.html", CANON + "medical-chronology-software-free.html", CANON + "how-to-make-a-medical-chronology.html"]:
+        check("live sitemap url: " + u, "<loc>" + u + "</loc>" in smt)
+    check("live: GA4 init + consent loader on index", "assets/ga-init.js" in idx and "assets/consent.js" in idx)
     st, rb, _ = http_get(LIVE + "robots.txt")
     check("live robots sitemap", b"Sitemap: https://medchronorbit.runlocaltools.com/sitemap.xml" in rb)
     st, og, _ = http_get(LIVE + "assets/og-image.png")
@@ -212,8 +216,10 @@ async def main():
         check("live: JSON restored (case + 11 events + 8 of 9)", (await page.input_value("#case-name")) == "Doe v. Mercy General Hospital" and await page.eval_on_selector_all("#event-list .item-card", "els => els.length") == 11 and "8 of 9" in (await page.inner_text("#progress-text")))
         await page.screenshot(path=str(SHOTS / "live-export.png"))
 
-        bad_host = [r for r in reqs if not (r["url"].startswith("https://medchronorbit.runlocaltools.com/"))]
-        check("live network: only medchronorbit.runlocaltools.com requests", len(bad_host) == 0, bad_host[:3])
+        def _ga(u):
+            return ("googletagmanager.com" in u) or ("google-analytics.com" in u) or ("analytics.google.com" in u)
+        bad_host = [r for r in reqs if not (r["url"].startswith("https://medchronorbit.runlocaltools.com/") or _ga(r["url"]))]
+        check("live network: only medchronorbit.runlocaltools.com + GA4 requests", len(bad_host) == 0, bad_host[:3])
         check("live network: GET only, no bodies", all(r["method"] == "GET" and r["post"] is None for r in reqs))
         check("live: no console/page errors", len(errs) == 0, errs[:5])
         await ctx.close()

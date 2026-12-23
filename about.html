@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.gumroad.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://api.gumroad.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
+<script src="assets/ga-init.js"></script>
 <title>About MedChronOrbit — browser-local medical chronology workbench</title>
 <meta name="description" content="About MedChronOrbit: a free, 100% browser-local DRAFT medical chronology workbench with page citations, cost totals, gap detection and vector PDF." />
 <link rel="canonical" href="https://medchronorbit.runlocaltools.com/about.html" />
@@ -52,7 +53,7 @@
     <div class="disclaimer-inline"><strong>DRAFT medical chronology workbench — not legal advice, medical opinion, or HIPAA-certified EHR/BAA service. Everything runs 100% locally in your browser; zero patient data is uploaded or transmitted.</strong></div>
 
     <div class="prose-card" style="margin:14px 0 22px">
-      <strong>What it is:</strong> MedChronOrbit is a free, browser-local DRAFT medical chronology workbench for legal nurse consultants, paralegals, personal-injury and medical-malpractice firms, and claims professionals. It organizes the case summary, a dated timeline with PDF page citations and cost, cost totals by facility and provider, treatment-gap detection and review flags into a structured chronology — then exports a Letter-size vector PDF, CSV, Excel-friendly TSV and a JSON backup. Everything runs in your browser: nothing is uploaded, there is no account, no analytics and no cookie.
+      <strong>What it is:</strong> MedChronOrbit is a free, browser-local DRAFT medical chronology workbench for legal nurse consultants, paralegals, personal-injury and medical-malpractice firms, and claims professionals. It organizes the case summary, a dated timeline with PDF page citations and cost, cost totals by facility and provider, treatment-gap detection and review flags into a structured chronology — then exports a Letter-size vector PDF, CSV, Excel-friendly TSV and a JSON backup. Everything runs in your browser: nothing is uploaded and there is no account. With your consent Google Analytics 4 counts anonymous page visits and button clicks; there is no advertising and no cookie of our own.
     </div>
 
     <h2>Why it exists</h2>
@@ -77,7 +78,7 @@
     </ul>
 
     <h2>Privacy, HIPAA and sensitive data</h2>
-    <p>Medical records can contain highly sensitive PHI, including mental-health and substance-use information. MedChronOrbit keeps every field in the browser tab's memory and, only when you switch autosave on, in this browser's IndexedDB. The page loads only its own files: HTML, the stylesheet, app.js, the bundled pdf-lib library and an icon. A Content-Security-Policy restricts scripts to this site and connections to this site plus Gumroad's license API (used only when you activate a Pro license), so the tab cannot send your data to another host. There is no analytics, no advertising and no third-party font. Autosave is off by default so a shared computer does not retain a patient chronology unless you choose it. See the <a href="privacy.html">privacy policy</a> for details, including how to check the Network tab yourself.</p>
+    <p>Medical records can contain highly sensitive PHI, including mental-health and substance-use information. MedChronOrbit keeps every field in the browser tab's memory and, only when you switch autosave on, in this browser's IndexedDB. The page loads its own files: HTML, the stylesheet, app.js, the bundled pdf-lib library and an icon — plus, only after you press Accept, Google Analytics 4 for anonymous page views and button clicks (never PHI). A Content-Security-Policy restricts scripts to this site and googletagmanager.com and connections to this site, Gumroad's license API (used only when you activate a Pro license) and the consented Google Analytics 4 endpoints, so the tab cannot send your data to another host. There is no advertising and no third-party font. Autosave is off by default so a shared computer does not retain a patient chronology unless you choose it. See the <a href="privacy.html">privacy policy</a> for details, including how to check the Network tab yourself.</p>
 
     <h2>Codes, standards and trademarks</h2>
     <p>ICD-10-CM is published by the CDC/CMS and is public. CPT® is a registered trademark of the American Medical Association; MedChronOrbit stores only the code numbers and your own notes — it does not reproduce CPT descriptions. MedChronOrbit is independent and is not affiliated with, endorsed by, or sponsored by any EHR vendor, claims platform, medical association or coding authority.</p>
@@ -126,5 +127,6 @@
     <a href="https://stormorbit.runlocaltools.com/">StormOrbit</a>
   </div>
 </footer>
+<script src="assets/consent.js" defer></script>
 </body>
 </html>
