@@ -462,10 +462,11 @@
    * Persistence: IndexedDB autosave (off by default) + JSON save/restore
    * ------------------------------------------------------------------ */
   const DB_NAME = 'medchronorbit', STORE = 'kv', DRAFT_KEY = 'draft', AUTOSAVE_PREF = 'medchronorbit_autosave';
+  const PRO_STORE = 'cases';
   function openDb() {
     return new Promise((resolve, reject) => {
-      const req = indexedDB.open(DB_NAME, 1);
-      req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains(STORE)) req.result.createObjectStore(STORE); };
+      const req = indexedDB.open(DB_NAME, 2);
+      req.onupgradeneeded = () => { const db = req.result; if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE); if (!db.objectStoreNames.contains(PRO_STORE)) db.createObjectStore(PRO_STORE, { keyPath: 'id' }); };
       req.onsuccess = () => resolve(req.result);
       req.onerror = () => reject(req.error);
     });
@@ -852,6 +853,16 @@
     cover.drawRectangle({ x: PW - M - draftW, y: PH - 52, width: draftW, height: 18, color: C.warnBg, borderColor: C.warnBorder, borderWidth: 0.8 });
     drawLineText(cover, 'DRAFT — MEDICAL CHRONOLOGY', PW - M - draftW + 8, PH - 46, fonts.bold, 8.5, C.warnText);
 
+    // Pro: custom firm logo and header line on the cover page
+    const _brand = activeBrand();
+    const _coverLogo = await embedBrandImage(doc, _brand.logo);
+    if (_coverLogo) {
+      const _lsc = Math.min(120 / (_coverLogo.width || 200), 30 / (_coverLogo.height || 60));
+      const _lw = (_coverLogo.width || 200) * _lsc, _lh = (_coverLogo.height || 60) * _lsc;
+      cover.drawImage(_coverLogo, { x: PW - M - draftW - 12 - _lw, y: PH - 28 - _lh, width: _lw, height: _lh });
+    }
+    if (_brand.header) drawLineText(cover, _brand.header, M, PH - 60, fonts.bold, 10, C.ink);
+
     let cy = PH - 130;
     for (const l of wrap('MEDICAL CHRONOLOGY', fonts.bold, 25, CW)) { drawLineText(cover, l, M, cy, fonts.bold, 25, C.ink); cy -= 30; }
     cy -= 2;
@@ -1101,6 +1112,8 @@
       const pg = doc.getPage(i);
       if (i >= 2) {
         let ht = shortTitle;
+        const _bh = activeBrand().header;
+        if (_bh) ht = _bh + ' - ' + ht;
         const maxW = CW - 40;
         while (fonts.regular.widthOfTextAtSize(ht, 7.5) > maxW && ht.length > 4) ht = ht.slice(0, -2);
         if (ht !== shortTitle) ht += '...';
@@ -1135,6 +1148,448 @@
     } finally {
       btn.disabled = false; btn.textContent = old;
     }
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Pro: case library, firm header & logo, DOCX, XLSX, batch ZIP
+   * ------------------------------------------------------------------ */
+  const PRO_LIMIT = 1;
+  const PRO_BRAND_KEY = 'medchronorbit_brand_v1';
+  function isPro() { return !!(window.MedChronPro && window.MedChronPro.isActive()); }
+  function track(name, params) {
+    try { if (typeof window.rltTrack === 'function') window.rltTrack(name, params || {}); } catch (e) {}
+  }
+  function gate(feature, message) {
+    track('pro_gate_click', { feature: feature });
+    toast(message || 'This is a Pro feature. Activate a license to use it.', true);
+    if (window.MedChronPro) window.MedChronPro.openModal();
+  }
+  function readBrand() {
+    try {
+      const raw = localStorage.getItem(PRO_BRAND_KEY);
+      const b = raw ? JSON.parse(raw) : null;
+      return b && typeof b === 'object' ? { logo: typeof b.logo === 'string' ? b.logo : '', header: typeof b.header === 'string' ? b.header : '' } : { logo: '', header: '' };
+    } catch (e) { return { logo: '', header: '' }; }
+  }
+  function activeBrand() { return isPro() ? readBrand() : { logo: '', header: '' }; }
+  function writeBrand(b) { try { localStorage.setItem(PRO_BRAND_KEY, JSON.stringify(b)); return true; } catch (e) { return false; } }
+
+  async function embedBrandImage(doc, dataUrl) {
+    if (!dataUrl) return null;
+    const m = /^data:image\/(png|jpe?g);base64,(.+)$/i.exec(dataUrl);
+    if (!m) return null;
+    try {
+      const bin = atob(m[2]);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return m[1].toLowerCase() === 'png' ? await doc.embedPng(bytes) : await doc.embedJpg(bytes);
+    } catch (e) { return null; }
+  }
+
+  /* local ZIP writer (Store / Deflate-raw via CompressionStream) */
+  var CRC_TABLE = null;
+  function crcTable() {
+    if (CRC_TABLE) return CRC_TABLE;
+    var table = new Uint32Array(256);
+    for (var n = 0; n < 256; n++) {
+      var c = n;
+      for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      table[n] = c >>> 0;
+    }
+    CRC_TABLE = table;
+    return table;
+  }
+  function crc32(bytes) {
+    var table = crcTable();
+    var crc = 0xFFFFFFFF;
+    for (var i = 0; i < bytes.length; i++) crc = (crc >>> 8) ^ table[(crc ^ bytes[i]) & 0xFF];
+    return (crc ^ 0xFFFFFFFF) >>> 0;
+  }
+  function dosDateTime(d) {
+    var time = ((d.getHours() & 31) << 11) | ((d.getMinutes() & 63) << 5) | ((Math.floor(d.getSeconds() / 2)) & 31);
+    var date = (((d.getFullYear() - 1980) & 127) << 9) | (((d.getMonth() + 1) & 15) << 5) | (d.getDate() & 31);
+    return { time: time, date: date };
+  }
+  async function deflateRaw(bytes) {
+    if (typeof CompressionStream === "undefined" || typeof Response === "undefined") return null;
+    try {
+      var stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream("deflate-raw"));
+      return new Uint8Array(await new Response(stream).arrayBuffer());
+    } catch (e) { return null; }
+  }
+  async function buildZip(entries) {
+    var encoder = new TextEncoder();
+    var stamp = dosDateTime(new Date());
+    var parts = [], central = [], offset = 0;
+    for (var i = 0; i < entries.length; i++) {
+      var nameBytes = encoder.encode(entries[i].name);
+      var raw = entries[i].data instanceof Uint8Array ? entries[i].data : new Uint8Array(entries[i].data);
+      var crc = crc32(raw);
+      var method = 0, payload = raw;
+      if (raw.length > 512) {
+        var deflated = await deflateRaw(raw);
+        if (deflated && deflated.length < raw.length) { method = 8; payload = deflated; }
+      }
+      var local = new Uint8Array(30 + nameBytes.length);
+      var lv = new DataView(local.buffer);
+      lv.setUint32(0, 0x04034b50, true); lv.setUint16(4, 20, true); lv.setUint16(6, 0x0800, true);
+      lv.setUint16(8, method, true); lv.setUint16(10, stamp.time, true); lv.setUint16(12, stamp.date, true);
+      lv.setUint32(14, crc, true); lv.setUint32(18, payload.length, true); lv.setUint32(22, raw.length, true);
+      lv.setUint16(26, nameBytes.length, true); lv.setUint16(28, 0, true);
+      local.set(nameBytes, 30);
+      parts.push(local, payload);
+      var cd = new Uint8Array(46 + nameBytes.length);
+      var cv = new DataView(cd.buffer);
+      cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true); cv.setUint16(8, 0x0800, true);
+      cv.setUint16(10, method, true); cv.setUint16(12, stamp.time, true); cv.setUint16(14, stamp.date, true);
+      cv.setUint32(16, crc, true); cv.setUint32(20, payload.length, true); cv.setUint32(24, raw.length, true);
+      cv.setUint16(28, nameBytes.length, true); cv.setUint16(30, 0, true); cv.setUint16(32, 0, true);
+      cv.setUint16(34, 0, true); cv.setUint16(36, 0, true); cv.setUint32(38, 0, true); cv.setUint32(42, offset, true);
+      cd.set(nameBytes, 46);
+      central.push(cd);
+      offset += local.length + payload.length;
+    }
+    var centralSize = 0;
+    for (var j = 0; j < central.length; j++) centralSize += central[j].length;
+    var eocd = new Uint8Array(22);
+    var ev = new DataView(eocd.buffer);
+    ev.setUint32(0, 0x06054b50, true); ev.setUint16(4, 0, true); ev.setUint16(6, 0, true);
+    ev.setUint16(8, entries.length, true); ev.setUint16(10, entries.length, true);
+    ev.setUint32(12, centralSize, true); ev.setUint32(16, offset, true); ev.setUint16(20, 0, true);
+    var total = offset + centralSize + eocd.length;
+    var out = new Uint8Array(total), pos = 0;
+    for (var a = 0; a < parts.length; a++) { out.set(parts[a], pos); pos += parts[a].length; }
+    for (var b = 0; b < central.length; b++) { out.set(central[b], pos); pos += central[b].length; }
+    out.set(eocd, pos);
+    return out;
+  }
+
+  function idbCasesAll() {
+    return openDb().then(db => new Promise((resolve, reject) => {
+      const req = db.transaction(PRO_STORE, 'readonly').objectStore(PRO_STORE).getAll();
+      req.onsuccess = () => resolve(req.result || []);
+      req.onerror = () => reject(req.error);
+    }));
+  }
+  function idbCasePut(obj) {
+    return openDb().then(db => new Promise((resolve, reject) => {
+      const t = db.transaction(PRO_STORE, 'readwrite');
+      t.objectStore(PRO_STORE).put(obj);
+      t.oncomplete = () => resolve();
+      t.onerror = () => reject(t.error);
+    }));
+  }
+  function idbCaseDel(id) {
+    return openDb().then(db => new Promise((resolve, reject) => {
+      const t = db.transaction(PRO_STORE, 'readwrite');
+      t.objectStore(PRO_STORE).delete(id);
+      t.oncomplete = () => resolve();
+      t.onerror = () => reject(t.error);
+    }));
+  }
+  function fmtSavedAt(iso) {
+    try { const d = new Date(iso); return d.toLocaleDateString() + ' ' + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); } catch (e) { return iso || ''; }
+  }
+  async function proRefreshCases() {
+    const listEl = $('proCaseList'), emptyEl = $('proCaseEmpty'), hintEl = $('proLibraryHint');
+    if (!listEl) return;
+    let list = [];
+    try { list = await idbCasesAll(); } catch (e) { list = []; }
+    list.sort((a, b) => String(b.savedAt || '').localeCompare(String(a.savedAt || '')));
+    if (hintEl) hintEl.textContent = isPro()
+      ? 'Pro: unlimited saved cases in this browser.'
+      : 'Free saves ' + PRO_LIMIT + ' case slot. Pro unlocks unlimited cases.';
+    if (emptyEl) emptyEl.hidden = list.length > 0;
+    listEl.innerHTML = list.map(rec => {
+      const c = rec.state && rec.state.caseInfo ? rec.state.caseInfo : {};
+      const sub = [c.claimNumber, (rec.state && rec.state.events ? rec.state.events.length : 0) + ' entries', 'saved ' + fmtSavedAt(rec.savedAt)].filter(Boolean).join(' · ');
+      return '<div class="pro-item" data-id="' + esc(rec.id) + '">' +
+        '<div><strong>' + esc(rec.name || 'Untitled case') + '</strong><br /><span class="muted small">' + esc(sub) + '</span></div>' +
+        '<div class="tool-actions"><button type="button" class="btn-secondary btn-sm" data-pro-load="' + esc(rec.id) + '">Load</button>' +
+        '<button type="button" class="btn-ghost btn-sm" data-pro-del="' + esc(rec.id) + '">Delete</button></div></div>';
+    }).join('');
+  }
+  async function proSaveCurrentCase() {
+    const nameEl = $('proCaseName');
+    const name = (nameEl && nameEl.value.trim()) || state.caseInfo.caseName || state.caseInfo.claimNumber || ('Case ' + new Date().toLocaleDateString());
+    let list = [];
+    try { list = await idbCasesAll(); } catch (e) { list = []; }
+    if (!isPro() && list.length >= PRO_LIMIT) { gate('case_library', 'Free saves 1 case. Activate Pro to keep unlimited cases.'); return; }
+    const id = 'case_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    try { await idbCasePut({ id: id, name: name, savedAt: new Date().toISOString(), state: JSON.parse(JSON.stringify(state)) }); }
+    catch (e) { toast('Could not save the case (browser storage may be full).', true); return; }
+    if (nameEl) nameEl.value = '';
+    await proRefreshCases();
+    toast('Case saved to this browser: ' + name);
+  }
+  async function proLoadCase(id) {
+    let list = [];
+    try { list = await idbCasesAll(); } catch (e) { list = []; }
+    const rec = list.find(x => x.id === id);
+    if (!rec) { toast('That saved case was not found.', true); return; }
+    state = normalizeState(rec.state);
+    refreshAll();
+    afterChange();
+    toast('Loaded case: ' + (rec.name || 'Untitled case'));
+  }
+  async function proDeleteCase(id) {
+    try { await idbCaseDel(id); } catch (e) { toast('Could not delete the saved case.', true); return; }
+    await proRefreshCases();
+    toast('Saved case deleted from this browser.');
+  }
+  function proRenderBrand() {
+    const b = readBrand();
+    const img = $('proLogoPreview');
+    if (img) {
+      if (b.logo) { img.src = b.logo; img.hidden = false; } else { img.removeAttribute('src'); img.hidden = true; }
+    }
+    const hi = $('proHeaderInput');
+    if (hi && b.header) hi.value = b.header;
+  }
+  function proLogoPicked(file) {
+    if (!file) return;
+    if (!isPro()) { gate('logo', 'The firm logo is a Pro feature. Activate a license to use it.'); return; }
+    if (file.size > 1024 * 1024) { toast('Logo is too large (max 1 MB).', true); return; }
+    if (!/^image\/(png|jpeg)$/i.test(file.type)) { toast('Upload a PNG or JPG logo.', true); return; }
+    const fr = new FileReader();
+    fr.onload = () => {
+      const b = readBrand(); b.logo = String(fr.result || '');
+      if (!writeBrand(b)) { toast('Could not save the logo in this browser.', true); return; }
+      proRenderBrand();
+      toast('Logo saved — it will be drawn on the chronology cover page.');
+    };
+    fr.readAsDataURL(file);
+  }
+  function proSaveHeader() {
+    if (!isPro()) { gate('firm_header', 'The firm header is a Pro feature. Activate a license to use it.'); return; }
+    const b = readBrand();
+    b.header = $('proHeaderInput') ? $('proHeaderInput').value.trim() : '';
+    if (!writeBrand(b)) { toast('Could not save the header in this browser.', true); return; }
+    toast('Firm header saved — shown on the cover and every content page header.');
+  }
+
+  function xmlEsc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function docxParagraph(text, opts) {
+    const o = opts || {};
+    const rpr = (o.bold ? '<w:b/>' : '') + (o.size ? '<w:sz w:val="' + o.size + '"/><w:szCs w:val="' + o.size + '"/>' : '');
+    const pr = rpr ? '<w:rPr>' + rpr + '</w:rPr>' : '';
+    return '<w:p><w:pPr>' + pr + '</w:pPr><w:r>' + pr + '<w:t xml:space="preserve">' + xmlEsc(text) + '</w:t></w:r></w:p>';
+  }
+  async function buildDocxBytes() {
+    const c = state.caseInfo;
+    const all = computeStats(state.events);
+    const paras = [];
+    const H = t => paras.push(docxParagraph(t, { bold: true, size: 32 }));
+    const H2 = t => paras.push(docxParagraph(t, { bold: true, size: 26 }));
+    const P = t => { if (String(t == null ? '' : t).trim()) paras.push(docxParagraph(String(t))); };
+    H('MEDICAL CHRONOLOGY — DRAFT');
+    P(DISCLAIMER);
+    P(HIPAA_NOTE);
+    H2('1. Case Summary');
+    P('Case: ' + (c.caseName || c.claimNumber || 'Medical Chronology') + (c.claimNumber ? ' · Claim No. ' + c.claimNumber : '') + (c.patientId ? ' · Patient ID ' + c.patientId : ''));
+    [['Date of injury', c.doi ? fmtDate(c.doi) : ''], ['Report date', c.reportDate ? fmtDate(c.reportDate) : ''], ['Case type', CASE_TYPES[c.caseType] || c.caseType || ''], ['Jurisdiction', c.jurisdiction], ['Prepared by', [c.authorName, c.authorTitle].filter(Boolean).join(', ')], ['Law firm / company', c.firm], ['Contact', c.firmContact], ['Scope notes', c.caseNotes]].forEach(([k, v]) => { if (v) P(k + ': ' + v); });
+    P('Timeline entries: ' + all.count + ' · Total medical cost: ' + fmtMoney(all.totalCost) + ' · Treatment period: ' + all.periodDays + ' days' + (all.count ? ' (' + all.first + ' to ' + all.last + ')' : ''));
+    H2('2. Chronological Medical Timeline');
+    const evs = sortedEvents();
+    if (!evs.length) P('No timeline entries recorded.');
+    evs.forEach((ev, i) => {
+      const head = (i + 1) + '. ' + (ev.date || 'Undated') + (ev.time ? ' ' + ev.time : '') + ' — ' + (ev.type || 'Entry') + (ev.important ? ' [IMPORTANT]' : '');
+      P(head);
+      const detail = [ev.provider, ev.facility].filter(Boolean).join(' · ');
+      if (detail) P('   ' + detail);
+      if (ev.summary) P('   Summary: ' + ev.summary);
+      if (ev.diagnosis) P('   Diagnosis / ICD-10 notes: ' + ev.diagnosis);
+      if (ev.procedure) P('   Procedure / CPT notes: ' + ev.procedure);
+      const meta = [];
+      if (parseCost(ev.cost) > 0) meta.push('Cost: ' + fmtMoney(parseCost(ev.cost)));
+      if (ev.pageRef) meta.push('Page ref: ' + ev.pageRef);
+      if (ev.document) meta.push('Document: ' + ev.document);
+      if (meta.length) P('   ' + meta.join(' · '));
+    });
+    H2('3. Cost Summary');
+    P('Total medical cost: ' + fmtMoney(all.totalCost));
+    if (all.facilities.rows.length) {
+      P('By facility:');
+      all.facilities.rows.forEach(r => P('   ' + r.name + ' — ' + r.count + ' entries — ' + fmtMoney(r.cost) + ' (' + r.share.toFixed(1) + '%)'));
+    }
+    if (all.providers.rows.length) {
+      P('By provider:');
+      all.providers.rows.forEach(r => P('   ' + r.name + ' — ' + r.count + ' entries — ' + fmtMoney(r.cost) + ' (' + r.share.toFixed(1) + '%)'));
+    }
+    H2('4. Source Records Referenced');
+    if (!state.documents.length) P('No source documents registered.');
+    state.documents.forEach((d, i) => P((i + 1) + '. ' + [d.name, d.file, d.type, d.pages ? 'pp. ' + d.pages : '', d.ref, d.dateRange, d.notes].filter(Boolean).join(' — ')));
+    H2('5. Treatment Gaps and Review Flags');
+    const gaps = detectGaps(state.events, gapThreshold());
+    if (gaps.length) gaps.forEach(g => P('Gap: ' + g.from + ' → ' + g.to + ' (' + g.days + ' days) — after ' + g.after + ' / next ' + g.next));
+    else P('No treatment gaps longer than ' + gapThreshold() + ' days.');
+    state.flags.forEach((f, i) => P('Flag ' + (i + 1) + ': [' + f.type + '] ' + (f.date || '') + ' ' + f.note + (f.pageRef ? ' (' + f.pageRef + ')' : '') + ' — ' + (f.status || 'Open')));
+    H2('6. Preparer Statement');
+    P('DRAFT medical chronology — not legal advice, medical opinion, or HIPAA-certified EHR/BAA service. Verify each entry against the cited record page.');
+
+    const docXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' + paras.join('') +
+      '<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/></w:sectPr></w:body></w:document>';
+    const contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+      '<Default Extension="xml" ContentType="application/xml"/>' +
+      '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>';
+    const rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
+    const enc = new TextEncoder();
+    return await buildZip([
+      { name: '[Content_Types].xml', data: enc.encode(contentTypes) },
+      { name: '_rels/.rels', data: enc.encode(rels) },
+      { name: 'word/document.xml', data: enc.encode(docXml) }
+    ]);
+  }
+
+  function colRef(n) {
+    let s = '';
+    while (n > 0) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); }
+    return s;
+  }
+  function xlsxSheetXml(rows) {
+    let out = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>';
+    rows.forEach((row, r) => {
+      out += '<row r="' + (r + 1) + '">';
+      row.forEach((val, cIdx) => {
+        const ref = colRef(cIdx + 1) + (r + 1);
+        if (typeof val === 'number' && isFinite(val)) out += '<c r="' + ref + '"><v>' + val + '</v></c>';
+        else {
+          const s = String(val == null ? '' : val);
+          if (s !== '') out += '<c r="' + ref + '" t="inlineStr"><is><t xml:space="preserve">' + xmlEsc(s) + '</t></is></c>';
+        }
+      });
+      out += '</row>';
+    });
+    out += '</sheetData></worksheet>';
+    return out;
+  }
+  async function buildXlsxBytes() {
+    const evs = sortedEvents();
+    const all = computeStats(evs);
+    const timeline = [['Date', 'Time', 'Type', 'Provider', 'Facility', 'Diagnosis / ICD-10 notes', 'Procedure / CPT notes', 'Summary', 'Cost (USD)', 'Page ref', 'Document', 'Important']];
+    evs.forEach(ev => timeline.push([ev.date, ev.time, ev.type, ev.provider, ev.facility, ev.diagnosis, ev.procedure, ev.summary, parseCost(ev.cost), ev.pageRef, ev.document, ev.important ? 'Yes' : '']));
+    const fac = [['Facility', 'Entries', 'Total cost (USD)', 'Share %']];
+    all.facilities.rows.forEach(r => fac.push([r.name, r.count, Math.round(r.cost * 100) / 100, Math.round(r.share * 10) / 10]));
+    fac.push(['Total', all.facilities.count, Math.round(all.facilities.total * 100) / 100, 100]);
+    const prov = [['Provider', 'Entries', 'Total cost (USD)', 'Share %']];
+    all.providers.rows.forEach(r => prov.push([r.name, r.count, Math.round(r.cost * 100) / 100, Math.round(r.share * 10) / 10]));
+    prov.push(['Total', all.providers.count, Math.round(all.providers.total * 100) / 100, 100]);
+
+    const contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+      '<Default Extension="xml" ContentType="application/xml"/>' +
+      '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+      '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
+      '<Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
+      '<Override PartName="/xl/worksheets/sheet3.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
+      '</Types>';
+    const rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>';
+    const wb = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>' +
+      '<sheet name="Timeline" sheetId="1" r:id="rId1"/><sheet name="Cost by Facility" sheetId="2" r:id="rId2"/><sheet name="Cost by Provider" sheetId="3" r:id="rId3"/></sheets></workbook>';
+    const wbRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>' +
+      '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/>' +
+      '<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet3.xml"/></Relationships>';
+    const enc = new TextEncoder();
+    return await buildZip([
+      { name: '[Content_Types].xml', data: enc.encode(contentTypes) },
+      { name: '_rels/.rels', data: enc.encode(rels) },
+      { name: 'xl/workbook.xml', data: enc.encode(wb) },
+      { name: 'xl/_rels/workbook.xml.rels', data: enc.encode(wbRels) },
+      { name: 'xl/worksheets/sheet1.xml', data: enc.encode(xlsxSheetXml(timeline)) },
+      { name: 'xl/worksheets/sheet2.xml', data: enc.encode(xlsxSheetXml(fac)) },
+      { name: 'xl/worksheets/sheet3.xml', data: enc.encode(xlsxSheetXml(prov)) }
+    ]);
+  }
+
+  async function proDownloadDocx() {
+    if (!isPro()) { gate('docx_export', 'DOCX export is a Pro feature. Activate a license to use it.'); return; }
+    const btn = $('proDocxBtn');
+    const old = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = 'Building DOCX…'; }
+    try {
+      const bytes = await buildDocxBytes();
+      downloadBlob(new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }), exportBaseName() + '-DRAFT.docx');
+      toast('DOCX export downloaded.');
+    } catch (e) {
+      toast('Could not build the DOCX: ' + (e && e.message ? e.message : 'unknown error'), true);
+    } finally { if (btn) { btn.disabled = false; btn.textContent = old; } }
+  }
+  async function proDownloadXlsx() {
+    if (!isPro()) { gate('xlsx_export', 'XLSX export is a Pro feature. Activate a license to use it.'); return; }
+    const btn = $('proXlsxBtn');
+    const old = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = 'Building XLSX…'; }
+    try {
+      const bytes = await buildXlsxBytes();
+      downloadBlob(new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), exportBaseName() + '-DRAFT.xlsx');
+      toast('XLSX export downloaded.');
+    } catch (e) {
+      toast('Could not build the XLSX: ' + (e && e.message ? e.message : 'unknown error'), true);
+    } finally { if (btn) { btn.disabled = false; btn.textContent = old; } }
+  }
+  async function proDownloadBatchZip() {
+    if (!isPro()) { gate('batch_zip', 'The batch ZIP export is a Pro feature. Activate a license to use it.'); return; }
+    const btn = $('proBatchZipBtn');
+    const old = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = 'Building ZIP…'; }
+    try {
+      const base = exportBaseName();
+      const enc = new TextEncoder();
+      const pdf = await buildPdf();
+      const docx = await buildDocxBytes();
+      const xlsx = await buildXlsxBytes();
+      const csv = buildCsv();
+      const json = JSON.stringify({ app: 'MedChronOrbit', version: APP_VERSION, savedAt: new Date().toISOString(), disclaimer: DISCLAIMER, state: state }, null, 2);
+      const zip = await buildZip([
+        { name: base + '-DRAFT.pdf', data: pdf },
+        { name: base + '-DRAFT.docx', data: docx },
+        { name: base + '-DRAFT.xlsx', data: xlsx },
+        { name: base + '.csv', data: enc.encode(csv) },
+        { name: base + '.json', data: enc.encode(json) }
+      ]);
+      downloadBlob(new Blob([zip], { type: 'application/zip' }), 'medchronorbit-' + slug(state.caseInfo.caseName || state.caseInfo.claimNumber || 'case') + '-exports.zip');
+      toast('Case ZIP downloaded — PDF, DOCX, XLSX, CSV and JSON.');
+    } catch (e) {
+      toast('Could not build the case ZIP: ' + (e && e.message ? e.message : 'unknown error'), true);
+    } finally { if (btn) { btn.disabled = false; btn.textContent = old; } }
+  }
+
+  function proWire() {
+    if ($('proSaveCaseBtn')) $('proSaveCaseBtn').addEventListener('click', proSaveCurrentCase);
+    if ($('proCaseList')) $('proCaseList').addEventListener('click', e => {
+      const load = e.target.closest ? e.target.closest('[data-pro-load]') : null;
+      const del = e.target.closest ? e.target.closest('[data-pro-del]') : null;
+      if (load) proLoadCase(load.getAttribute('data-pro-load'));
+      else if (del) proDeleteCase(del.getAttribute('data-pro-del'));
+    });
+    if ($('proLogoBtn')) $('proLogoBtn').addEventListener('click', () => {
+      if (!isPro()) { gate('logo', 'The firm logo is a Pro feature. Activate a license to use it.'); return; }
+      $('proLogoInput').click();
+    });
+    if ($('proLogoInput')) $('proLogoInput').addEventListener('change', e => { proLogoPicked(e.target.files && e.target.files[0]); e.target.value = ''; });
+    if ($('proLogoClearBtn')) $('proLogoClearBtn').addEventListener('click', () => {
+      if (!isPro()) { gate('logo', 'The firm logo is a Pro feature. Activate a license to use it.'); return; }
+      const b = readBrand(); b.logo = ''; writeBrand(b); proRenderBrand(); toast('Logo removed.');
+    });
+    if ($('proHeaderSaveBtn')) $('proHeaderSaveBtn').addEventListener('click', proSaveHeader);
+    if ($('proDocxBtn')) $('proDocxBtn').addEventListener('click', proDownloadDocx);
+    if ($('proXlsxBtn')) $('proXlsxBtn').addEventListener('click', proDownloadXlsx);
+    if ($('proBatchZipBtn')) $('proBatchZipBtn').addEventListener('click', proDownloadBatchZip);
+    window.__toast = function (msg) { toast(msg); };
+    if (window.MedChronPro) window.MedChronPro.onChange(function () { proRefreshCases(); proRenderBrand(); });
   }
 
   /* ------------------------------------------------------------------ *
@@ -1240,6 +1695,7 @@
     $('download-pdf').addEventListener('click', downloadPdf);
     $('download-csv').addEventListener('click', downloadCsv);
     $('download-tsv').addEventListener('click', downloadTsv);
+    proWire();
 
     window.MedChronOrbit = {
       version: APP_VERSION,
@@ -1267,6 +1723,8 @@
       } catch (e) { /* no stored draft */ }
     }
     refreshAll();
+    proRefreshCases();
+    proRenderBrand();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

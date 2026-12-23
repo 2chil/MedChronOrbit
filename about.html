@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.gumroad.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
 <title>About MedChronOrbit — browser-local medical chronology workbench</title>
 <meta name="description" content="About MedChronOrbit: a free, 100% browser-local DRAFT medical chronology workbench with page citations, cost totals, gap detection and vector PDF." />
 <link rel="canonical" href="https://medchronorbit.runlocaltools.com/about.html" />
@@ -77,7 +77,7 @@
     </ul>
 
     <h2>Privacy, HIPAA and sensitive data</h2>
-    <p>Medical records can contain highly sensitive PHI, including mental-health and substance-use information. MedChronOrbit keeps every field in the browser tab's memory and, only when you switch autosave on, in this browser's IndexedDB. The page loads only its own files: HTML, the stylesheet, app.js, the bundled pdf-lib library and an icon. A Content-Security-Policy restricts scripts and connections to the same origin, so the tab cannot send your data to another host. There is no analytics, no advertising and no third-party font. Autosave is off by default so a shared computer does not retain a patient chronology unless you choose it. See the <a href="privacy.html">privacy policy</a> for details, including how to check the Network tab yourself.</p>
+    <p>Medical records can contain highly sensitive PHI, including mental-health and substance-use information. MedChronOrbit keeps every field in the browser tab's memory and, only when you switch autosave on, in this browser's IndexedDB. The page loads only its own files: HTML, the stylesheet, app.js, the bundled pdf-lib library and an icon. A Content-Security-Policy restricts scripts to this site and connections to this site plus Gumroad's license API (used only when you activate a Pro license), so the tab cannot send your data to another host. There is no analytics, no advertising and no third-party font. Autosave is off by default so a shared computer does not retain a patient chronology unless you choose it. See the <a href="privacy.html">privacy policy</a> for details, including how to check the Network tab yourself.</p>
 
     <h2>Codes, standards and trademarks</h2>
     <p>ICD-10-CM is published by the CDC/CMS and is public. CPT® is a registered trademark of the American Medical Association; MedChronOrbit stores only the code numbers and your own notes — it does not reproduce CPT descriptions. MedChronOrbit is independent and is not affiliated with, endorsed by, or sponsored by any EHR vendor, claims platform, medical association or coding authority.</p>
@@ -85,8 +85,8 @@
     <h2>Part of RunLocalTools</h2>
     <p>MedChronOrbit is one of a family of free browser-local tools published at <a href="https://runlocaltools.com/">runlocaltools.com</a> — including SnipBG, TextOrbit, SignLane, Save Image As, GridToSheet, WaveOrbit, UpscaleNest, InvoOrbit, PayAppOrbit, SDSOrbit, SuperbillOrbit, LeaseOrbit and NutriLabelOrbit.</p>
 
-    <h2>Pro tier ($29 one-time, planned)</h2>
-    <p>MedChronOrbit Pro is planned as an optional one-time $29 license — <strong>not on sale yet</strong>. Planned extras: unlimited case library, DOCX export, XLSX export, batch ZIP, a custom firm header and optional in-browser OCR search of scanned records. The free tool includes the full timeline builder, statistics, filters, cost tables, gap detection, flags, vector PDF export without a watermark, CSV/TSV export and JSON save / restore.</p>
+    <h2>Pro tier ($19 one-time)</h2>
+    <p>MedChronOrbit Pro is an optional one-time $19 lifetime license sold on Gumroad at <a href="https://2chil.gumroad.com/l/medchronorbit-pro">2chil.gumroad.com/l/medchronorbit-pro</a>: unlimited saved cases in a local case library (free: 1), a custom firm header and logo on the PDF, DOCX export, XLSX export (Timeline, Cost by Facility, Cost by Provider) and a batch ZIP (PDF + DOCX + XLSX + CSV + JSON for the current case). The free tool includes the full timeline builder, statistics, filters, cost tables, gap detection, flags, vector PDF export without a watermark, CSV/TSV export and JSON save / restore.</p>
 
     <h2>Contact</h2>
     <p>Questions, correction reports or feature requests are welcome through the <a href="faq.html">FAQ page</a> and the RunLocalTools contact link.</p>

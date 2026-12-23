@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.gumroad.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
 <title>MedChronOrbit — Medical Chronology Builder, 100% Browser-Local</title>
 <meta name="description" content="Build a DRAFT medical chronology in your browser: dated entries, page citations, cost totals, CSV/TSV and vector PDF. Zero upload." />
 <link rel="canonical" href="https://medchronorbit.runlocaltools.com/" />
@@ -44,7 +44,7 @@
       "browserRequirements": "Modern browser with JavaScript (Chrome, Edge, Firefox, Safari)",
       "offers": [
         { "@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "Free" },
-        { "@type": "Offer", "name": "MedChronOrbit Pro — Lifetime License (planned, not on sale yet)", "price": "29", "priceCurrency": "USD" }
+        { "@type": "Offer", "name": "MedChronOrbit Pro — Lifetime License", "price": "19", "priceCurrency": "USD", "url": "https://2chil.gumroad.com/l/medchronorbit-pro" }
       ],
       "featureList": [
         "Case summary: case name, claim number, optional patient identifier, date of injury, preparer and law firm",
@@ -55,6 +55,7 @@
         "Treatment gap detection and manual review flags (gap, missing record, contradiction, verification)",
         "Letter-size vector PDF export built with pdf-lib: cover, table of contents, case summary, chronology table with repeating headers, cost tables, records and flags, disclaimer on every page, no watermark",
         "CSV and Excel-friendly TSV export, JSON save and restore, opt-in browser autosave (off by default)",
+        "Pro ($19 one-time): unlimited saved cases in a local case library, custom firm header and logo, DOCX export, XLSX export and batch ZIP export",
         "100% browser-local processing: no upload, no account, no analytics, no cookie"
       ]
     },
@@ -70,7 +71,7 @@
         {
           "@type": "Question",
           "name": "Does MedChronOrbit upload patient records or PHI?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. Everything runs inside your browser tab. The page loads only its own files, a Content-Security-Policy blocks connections to other hosts, and there is no analytics or third-party script. Records you reference are never opened, read or uploaded — only the file name and page range you type are stored locally." }
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Everything runs inside your browser tab. The page loads only its own files, the Content-Security-Policy allows connections to this site plus Gumroad's license API (used only when you activate a Pro license), and there is no analytics or third-party script. Records you reference are never opened, read or uploaded — only the file name and page range you type are stored locally." }
         },
         {
           "@type": "Question",
@@ -90,7 +91,7 @@
         {
           "@type": "Question",
           "name": "Is there a Pro plan?",
-          "acceptedAnswer": { "@type": "Answer", "text": "MedChronOrbit Pro is planned as a $29 one-time license — not on sale yet. Planned extras: unlimited case library, DOCX and XLSX export, batch ZIP, custom firm header, and local OCR search of scanned records. The free tool includes the full timeline builder, statistics, filters, PDF, CSV/TSV and JSON backup." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. MedChronOrbit Pro is an optional one-time $19 lifetime license: unlimited saved cases in a local case library (free: 1 saved case), a custom firm header and logo on the PDF, DOCX export, XLSX export (Timeline, Cost by Facility and Cost by Provider sheets) and a batch ZIP (PDF + DOCX + XLSX + CSV + JSON for the current case). The free tool stays free. Buy it on Gumroad at 2chil.gumroad.com/l/medchronorbit-pro; the license key is emailed and shown on the receipt. Open the Pro section and click Already bought? Activate license." }
         }
       ]
     }
@@ -393,18 +394,45 @@
 
     <!-- ============ PANEL 6: PRO ============ -->
     <section class="tab-panel" id="panel-pro" role="tabpanel" aria-labelledby="tab-pro" hidden>
-      <div class="card">
-        <h2>MedChronOrbit Pro <span class="pro-tag">Planned</span></h2>
-        <p class="card-sub">MedChronOrbit Pro is planned as a <strong>$29 one-time license</strong> — <strong>Planned — not on sale yet</strong>. There is no checkout or payment link.</p>
-        <ul class="pro-list">
-          <li><strong>Unlimited case library</strong> — keep many matters in this browser and switch between them</li>
-          <li><strong>DOCX export</strong> — editable Word version for your firm's template</li>
-          <li><strong>XLSX export</strong> — formatted Excel workbook with the timeline and cost sheets</li>
-          <li><strong>Batch ZIP export</strong> — generate several exports for a case in one download</li>
-          <li><strong>Custom firm header</strong> — your firm name, logo and cover page</li>
-          <li><strong>Local OCR search of scanned records (planned)</strong> — optional, in-browser only</li>
-        </ul>
-        <div class="pro-notice">Planned — not on sale yet. The free tool includes the full timeline builder, statistics, filters, cost tables, treatment-gap detection, flags, vector PDF export without a watermark, CSV/TSV export and JSON save / restore.</div>
+      <div class="card" id="proLibraryBlock">
+        <h2>Case library <span class="pro-tag">Pro</span></h2>
+        <p class="card-sub">Save the current matter (case summary, timeline, records and flags) in this browser and load it again in one click. Free keeps 1 saved case; Pro unlocks unlimited cases.</p>
+        <div class="pro-row">
+          <label class="full"><span>Case name</span><input id="proCaseName" type="text" autocomplete="off" placeholder="e.g. Doe v. Mercy General Hospital" /></label>
+          <button type="button" class="btn-secondary btn-sm" id="proSaveCaseBtn">Save current case</button>
+        </div>
+        <p class="muted small" id="proLibraryHint">Free saves 1 case slot. Pro unlocks unlimited cases.</p>
+        <div id="proCaseList"></div>
+        <p class="muted small" id="proCaseEmpty" hidden>No saved cases yet.</p>
+      </div>
+
+      <div class="card" id="proBrandBlock">
+        <div class="block-head">
+          <h2>Firm header &amp; logo <span class="pro-tag">Pro</span></h2>
+          <div class="tool-actions">
+            <input type="file" id="proLogoInput" accept="image/png,image/jpeg" hidden />
+            <button type="button" class="btn-secondary btn-sm" id="proLogoBtn">Upload logo</button>
+            <button type="button" class="btn-ghost btn-sm" id="proLogoClearBtn">Remove logo</button>
+          </div>
+        </div>
+        <p class="muted small" id="proLogoHint">PNG or JPG, up to 1 MB. The logo is drawn on the chronology cover page.</p>
+        <img id="proLogoPreview" class="pro-logo-preview" alt="Firm logo preview" hidden />
+        <div class="pro-row">
+          <label class="full"><span>Firm header line</span><input id="proHeaderInput" type="text" autocomplete="off" maxlength="120" placeholder="e.g. Harbor &amp; West LLP · Medical Chronology Services" /></label>
+          <button type="button" class="btn-secondary btn-sm" id="proHeaderSaveBtn">Save header</button>
+        </div>
+        <p class="muted small" id="proHeaderHint">Shown on the cover page and in the header of every content page.</p>
+      </div>
+
+      <div class="card" id="proExportBlock">
+        <h2>DOCX, XLSX &amp; batch ZIP <span class="pro-tag">Pro</span></h2>
+        <p class="card-sub">DOCX gives you an editable Word chronology. XLSX is an Excel workbook with Timeline, Cost by Facility and Cost by Provider sheets. The batch ZIP bundles the PDF, DOCX, XLSX, CSV and JSON for the current case in one download.</p>
+        <div class="tool-actions">
+          <button type="button" class="btn-secondary btn-sm" id="proDocxBtn">Download DOCX (Word)</button>
+          <button type="button" class="btn-secondary btn-sm" id="proXlsxBtn">Download XLSX (Excel)</button>
+          <button type="button" class="btn-primary btn-sm" id="proBatchZipBtn">Download case ZIP (PDF + DOCX + XLSX + CSV + JSON)</button>
+        </div>
+        <p class="muted small" id="proExportHint">DOCX, XLSX and the batch ZIP are part of Pro — free keeps unlimited PDF, CSV, TSV and JSON exports.</p>
       </div>
     </section>
   </section>
@@ -457,17 +485,22 @@
   <!-- ============ PRO ============ -->
   <section class="section container" id="pro">
     <div class="pro-card" id="proBox">
-      <span class="planned-badge">Planned — not on sale yet</span>
-      <h2 style="margin:12px 0 6px">MedChronOrbit Pro — $29 one-time (planned)</h2>
-      <p style="margin:0;color:var(--text-2);max-width:820px">The free tool stays free: the full timeline builder, statistics, filters, cost tables, gap detection, flags, vector PDF export without a watermark, CSV/TSV and JSON backup are available now. Pro is planned as a $29 one-time license for legal nurse consultants, paralegals and firms running many matters:</p>
+      <span class="pro-pill">Pro — $19 one-time · Lifetime license</span>
+      <h2 style="margin:12px 0 6px">MedChronOrbit Pro — $19 one-time</h2>
+      <p style="margin:0;color:var(--text-2);max-width:820px">The free tool stays free: the full timeline builder, statistics, filters, cost tables, gap detection, flags, vector PDF export without a watermark, CSV/TSV and JSON backup are live today. Pro is a one-time $19 lifetime license for legal nurse consultants, paralegals and firms running many matters:</p>
       <ul class="pro-list">
-        <li><strong>Unlimited case library</strong> — keep many matters locally and switch between them</li>
-        <li><strong>DOCX export</strong> — editable Word version for your firm's template</li>
-        <li><strong>XLSX export</strong> — formatted Excel workbook with timeline and cost sheets</li>
-        <li><strong>Batch ZIP export</strong> — generate several exports for a case in one download</li>
-        <li><strong>Custom firm header</strong> — your firm name, logo and cover page</li>
+        <li><strong>Unlimited saved cases</strong> — keep many matters in a local case library and switch between them in one click (free: 1 saved case)</li>
+        <li><strong>Custom firm header and logo</strong> — your logo on the cover page and a firm header line on every content page</li>
+        <li><strong>DOCX export</strong> — an editable Word chronology for your firm's template</li>
+        <li><strong>XLSX export</strong> — an Excel workbook with Timeline, Cost by Facility and Cost by Provider sheets</li>
+        <li><strong>Batch ZIP export</strong> — the PDF, DOCX, XLSX, CSV and JSON for the current case in one download</li>
       </ul>
-      <div class="pro-notice">Planned — not on sale yet. There is no checkout or payment link. Nothing you enter into MedChronOrbit is sent anywhere in the free or planned Pro tier.</div>
+      <div class="pro-buy">
+        <a class="btn-primary" id="proBuyBtn" href="https://2chil.gumroad.com/l/medchronorbit-pro" target="_blank" rel="noopener">Buy MedChronOrbit Pro — $19</a>
+        <button type="button" class="btn-secondary" id="proActivateBtn">Already bought? Activate license</button>
+        <div class="pro-state" id="proState"><span class="pro-state-dot" aria-hidden="true"></span><span id="proStateText">Pro is not active on this browser yet.</span></div>
+      </div>
+      <p class="muted small" style="margin-top:12px">Checkout is handled by Gumroad. License keys are verified with Gumroad's license API — your patient data is never sent anywhere. The disclaimer and 100% local processing stay in every tier.</p>
     </div>
   </section>
 
@@ -476,11 +509,11 @@
     <h2>Frequently asked questions</h2>
     <div class="faq-list">
       <details open><summary>Is MedChronOrbit legal advice, medical advice or a HIPAA-certified service?</summary><p>No. MedChronOrbit is a DRAFT medical chronology workbench — not legal advice, medical opinion, or HIPAA-certified EHR/BAA service. Everything runs 100% locally in your browser; zero patient data is uploaded or transmitted. A qualified legal nurse consultant, paralegal or attorney must review every entry against the cited record before use.</p></details>
-      <details><summary>Does MedChronOrbit upload patient records or PHI?</summary><p>No. Everything runs inside your browser tab: the page loads only its own files, there is no analytics or third-party script, and a Content-Security-Policy blocks connections to other hosts. Records you reference are never opened, read or uploaded — only the file name and page range you type are stored locally.</p></details>
+      <details><summary>Does MedChronOrbit upload patient records or PHI?</summary><p>No. Everything runs inside your browser tab: the page loads only its own files, there is no analytics or third-party script, and the Content-Security-Policy allows connections to this site plus Gumroad's license API (used only when you activate a Pro license). Records you reference are never opened, read or uploaded — only the file name and page range you type are stored locally.</p></details>
       <details><summary>What does each timeline entry contain?</summary><p>Date and optional time, visit type (ER, PT, Imaging, Surgery, Follow-up, Rx, Inpatient, Lab, Other), provider or clinician, facility, diagnosis / ICD-10 notes, procedure / CPT notes, cost, PDF page reference, source document, an important star and a summary.</p></details>
       <details><summary>How are total medical cost and treatment period calculated?</summary><p>Total medical cost is the sum of the Cost field across all timeline entries (blank fields count as zero). Visit count is the number of entries. Treatment period is the number of calendar days from the earliest dated entry to the latest dated entry, inclusive (for example the same day is 1 day). Cost by facility and cost by provider tables group the entries by the exact facility or provider text entered.</p></details>
       <details><summary>Is the exported PDF watermarked? Does it include page numbers?</summary><p>No watermark and unlimited free exports. The Letter-size vector PDF is built locally with pdf-lib and includes a cover page, a table of contents with page numbers, the case summary, the chronological timeline table with repeating headers, cost summary tables, the source record register, treatment gaps and flags, and the full disclaimer plus Page N of M on every page.</p></details>
-      <details><summary>Is there a Pro plan?</summary><p>MedChronOrbit Pro is planned as a $29 one-time license — not on sale yet. Planned extras: unlimited case library, DOCX and XLSX export, batch ZIP, custom firm header, and local OCR search of scanned records. The free tool includes the full timeline builder, statistics, filters, PDF, CSV/TSV and JSON backup.</p></details>
+      <details><summary>Is there a Pro plan?</summary><p>Yes. MedChronOrbit Pro is an optional one-time $19 lifetime license: unlimited saved cases in a local case library (free: 1 saved case), a custom firm header and logo on the PDF, DOCX export, XLSX export (Timeline, Cost by Facility and Cost by Provider sheets) and a batch ZIP (PDF + DOCX + XLSX + CSV + JSON for the current case). The free tool stays free. Buy it on Gumroad at <a href="https://2chil.gumroad.com/l/medchronorbit-pro" target="_blank" rel="noopener">2chil.gumroad.com/l/medchronorbit-pro</a>; open the Pro section and click “Already bought? Activate license”.</p></details>
     </div>
     <p class="small muted" style="margin-top:14px">More questions? See the <a href="faq.html">full FAQ</a>, <a href="about.html">about MedChronOrbit</a> or the <a href="privacy.html">privacy policy</a>.</p>
   </section>
@@ -522,9 +555,39 @@
   </div>
 </footer>
 
+<!-- ===== PRO ACTIVATION MODAL ===== -->
+<div class="modal-backdrop" id="proModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
+    <button type="button" class="modal-close" id="btnProClose" aria-label="Close">×</button>
+    <span class="pro-pill">Pro</span>
+    <h2 id="proModalTitle">Unlock MedChronOrbit Pro — $19 lifetime</h2>
+    <p class="modal-lead">One-time payment. One license key works on every browser and device you use.</p>
+    <ul class="modal-features"><li>Unlimited saved cases in a local case library</li><li>Custom firm header and logo on the PDF</li><li>DOCX export — editable Word chronology</li><li>XLSX export — Timeline, Cost by Facility, Cost by Provider</li><li>Batch ZIP — PDF + DOCX + XLSX + CSV + JSON</li><li>Priority email support — the free tool stays free forever</li></ul>
+    <div class="modal-buy-row">
+      <a class="btn-primary" id="proModalBuy" href="https://2chil.gumroad.com/l/medchronorbit-pro" target="_blank" rel="noopener">Buy on Gumroad — $19</a>
+      <span class="modal-buy-note">Opens Gumroad checkout in a new tab. Your key appears on the receipt and by email.</span>
+    </div>
+    <div class="modal-divider"><span>Already bought? Activate your license</span></div>
+    <div class="modal-activate" id="modalActivate">
+      <label class="field">
+        <span>License key</span>
+        <input type="text" id="licenseKeyInput" placeholder="Paste your Gumroad license key" autocomplete="off" spellcheck="false" />
+      </label>
+      <button type="button" class="btn-primary" id="btnActivate">Activate license</button>
+    </div>
+    <p class="license-status" id="licenseStatus" role="status" aria-live="polite"></p>
+    <div class="modal-active" id="modalActive" hidden>
+      <p><strong>Pro is active on this browser.</strong></p>
+      <p class="modal-active-key" id="modalActiveKey"></p>
+      <button type="button" class="btn-secondary" id="btnDeactivate">Deactivate this browser</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="assets/vendor/pdf-lib.min.js"></script>
+<script src="assets/pro.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

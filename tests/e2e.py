@@ -133,7 +133,7 @@ def static_checks(base):
         check("index FAQPage questions >= 6", len(faq["mainEntity"]) >= 6, len(faq["mainEntity"]))
         app = [g for g in graph if g.get("@type") == "WebApplication"][0]
         check("WebApplication free offer price 0", app["offers"][0]["price"] == "0")
-        check("WebApplication Pro offer planned 29", any(o.get("price") == "29" for o in app["offers"]))
+        check("WebApplication Pro offer $19 live", any(o.get("price") == "19" and o.get("url") == "https://2chil.gumroad.com/l/medchronorbit-pro" for o in app["offers"]))
     except Exception as e:
         check("JSON-LD parse", False, str(e))
 
@@ -177,8 +177,8 @@ def static_checks(base):
     for p in ["about.html", "faq.html", "privacy.html"]:
         check("CSP meta " + p, "connect-src 'self'" in htmls[p])
 
-    check("Pro planned ($29, not on sale yet)", "$29" in idx and "Planned — not on sale yet" in idx and "not on sale yet" in idx)
-    check("no Gumroad / checkout link", "gumroad" not in idx.lower() and "proModal" not in idx and "Buy " not in idx)
+    check("Pro live: Gumroad $19 + license modal", "https://2chil.gumroad.com/l/medchronorbit-pro" in idx and "Buy MedChronOrbit Pro — $19" in idx and 'id="proModal"' in idx and "Already bought? Activate license" in idx and "not on sale" not in idx and "Planned" not in idx)
+    check("index loads pro.js before app.js", idx.index('src="assets/pro.js"') < idx.index('src="assets/app.js"'))
     check("No watermark wording on index", "No watermark" in idx)
 
     for p in ["index.html", "about.html", "faq.html", "privacy.html"]:
@@ -300,7 +300,7 @@ async def main():
         check("document.cookie empty", (await page.evaluate("document.cookie")) == "")
         csp = await page.evaluate("document.querySelector('meta[http-equiv=\"Content-Security-Policy\"]').content")
         check("CSP in DOM has connect-src 'self' and script-src 'self'", "connect-src 'self'" in csp and "script-src 'self'" in csp, csp)
-        check("no external script tags in DOM", await page.evaluate("document.querySelectorAll('script[src]').length") == 2 and await page.evaluate("Array.from(document.querySelectorAll('script[src]')).every(s => s.src.startsWith(location.origin))"))
+        check("no external script tags in DOM", await page.evaluate("document.querySelectorAll('script[src]').length") == 3 and await page.evaluate("Array.from(document.querySelectorAll('script[src]')).every(s => s.src.startsWith(location.origin))"))
         check("initial requests all local GET", all(r["url"].startswith(base) and r["method"] == "GET" and r["post"] is None for r in reqs), reqs[:3])
 
         # ---------- sample ----------

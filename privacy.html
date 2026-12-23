@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.gumroad.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
 <title>Privacy policy — MedChronOrbit</title>
 <meta name="description" content="MedChronOrbit privacy policy: 100% browser-local processing, no upload, no analytics, no cookies, no third-party scripts. Autosave is off by default." />
 <link rel="canonical" href="https://medchronorbit.runlocaltools.com/privacy.html" />
@@ -66,8 +66,8 @@
     </table>
 
     <h2>What is transmitted</h2>
-    <p>Nothing you enter is transmitted. The page loads only its own static files from this site: HTML pages, <code>assets/style.css</code>, <code>assets/app.js</code>, <code>assets/vendor/pdf-lib.min.js</code>, <code>assets/og-image.png</code> and <code>assets/favicon.svg</code>. To enforce this, every page declares a Content-Security-Policy with <code>connect-src 'self'</code>, <code>script-src 'self'</code> and <code>default-src 'self'</code>, so the browser refuses any request to another host. There is no analytics tag, no advertising script, no pixel and no third-party font.</p>
-    <p>You can verify this yourself: open your browser's developer tools → Network tab, reload the page, then fill in the chronology or click Download chronology PDF — all requests go to this site only, and generating the PDF makes no request at all.</p>
+    <p>Nothing you enter is transmitted. The page loads only its own static files from this site: HTML pages, <code>assets/style.css</code>, <code>assets/app.js</code>, <code>assets/vendor/pdf-lib.min.js</code>, <code>assets/og-image.png</code> and <code>assets/favicon.svg</code>. To enforce this, every page declares a Content-Security-Policy with <code>connect-src 'self' https://api.gumroad.com</code>, <code>script-src 'self'</code> and <code>default-src 'self'</code>, so the browser refuses any request to another host. The single exception is Gumroad's license API, called only when you click “Activate license” in the Pro section (or during a 7-day re-check of an active license) to verify your license key; your chronology data is never sent. There is no analytics tag, no advertising script, no pixel and no third-party font.</p>
+    <p>You can verify this yourself: open your browser's developer tools → Network tab, reload the page, then fill in the chronology or click Download chronology PDF — all requests go to this site only, and generating the PDF makes no request at all. The only optional external request is the license check with <code>api.gumroad.com</code> when you activate a Pro license.</p>
 
     <h2>HIPAA and protected health information</h2>
     <p>MedChronOrbit is not a HIPAA-certified electronic health record and does not create a HIPAA business associate agreement (BAA). Because no server is involved and nothing is transmitted, the patient information you enter does not leave your device through this tool; how you secure your device, your downloads and any file you choose to share is up to you. Medical records can include especially sensitive mental-health or substance-use information — enter only what your work requires, and prefer a patient identifier such as initials or a claim ID rather than a full name where possible.</p>
