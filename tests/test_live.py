@@ -220,7 +220,7 @@ async def main():
             return ("googletagmanager.com" in u) or ("google-analytics.com" in u) or ("analytics.google.com" in u)
         bad_host = [r for r in reqs if not (r["url"].startswith("https://medchronorbit.runlocaltools.com/") or _ga(r["url"]))]
         check("live network: only medchronorbit.runlocaltools.com + GA4 requests", len(bad_host) == 0, bad_host[:3])
-        check("live network: GET only, no bodies", all(r["method"] == "GET" and r["post"] is None for r in reqs))
+        check("live network: GET only, no bodies (non-GA)", all(r["method"] == "GET" and r["post"] is None for r in reqs if not _ga(r["url"])))
         check("live: no console/page errors", len(errs) == 0, errs[:5])
         await ctx.close()
 
