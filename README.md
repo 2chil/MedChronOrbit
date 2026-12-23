@@ -2,7 +2,7 @@
 
 **Browser-local DRAFT medical chronology workbench — 100% in your browser.**
 
-Live: https://runlocaltools.com/MedChronOrbit/
+Live: https://medchronorbit.runlocaltools.com/
 
 MedChronOrbit is a free, static web tool for legal nurse consultants, paralegals, personal-injury / medical-malpractice firms and claims professionals. It assembles a structured DRAFT medical chronology — case summary, dated timeline entries with PDF page citations and costs, cost totals by facility and provider, treatment-gap detection, review flags and a source-document register — and exports a Letter-size vector PDF (cover, table of contents with page numbers, repeating table headers, disclaimer on every page, no watermark), CSV, Excel-friendly TSV and a JSON backup. Everything runs in the browser tab: no upload, no account, no analytics, no cookie, no third-party script.
 

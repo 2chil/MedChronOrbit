@@ -11,6 +11,7 @@ import json
 import pathlib
 import re
 import sys
+import urllib.parse
 import urllib.request
 import warnings
 
@@ -24,9 +25,9 @@ OUT = ROOT.parent / "test-output"
 SHOTS.mkdir(parents=True, exist_ok=True)
 OUT.mkdir(parents=True, exist_ok=True)
 
-LIVE = "https://runlocaltools.com/MedChronOrbit/"
+LIVE = "https://medchronorbit.runlocaltools.com/"
 LEGACY = "http://2chil.github.io/MedChronOrbit/"
-CANON = "https://runlocaltools.com/MedChronOrbit/"
+CANON = "https://medchronorbit.runlocaltools.com/"
 DISCLAIMER = "DRAFT medical chronology workbench — not legal advice, medical opinion, or HIPAA-certified EHR/BAA service. Everything runs 100% locally in your browser; zero patient data is uploaded or transmitted."
 DISC_PDF = DISCLAIMER.replace("—", "-")
 
@@ -58,10 +59,32 @@ def http_get(url, follow=True):
         return 0, b"", url
 
 
+
+def legacy_chain(url, max_hops=5):
+    """Follow redirects hop by hop (no auto-follow); return (final status, final URL)."""
+    loc = url
+    st = 0
+    for _ in range(max_hops):
+        opener = urllib.request.build_opener(NoRedirect)
+        try:
+            with opener.open(loc, timeout=30) as r:
+                return r.status, r.geturl()
+        except urllib.error.HTTPError as e:
+            st = e.code
+            nxt = e.headers.get("Location", "")
+            if st in (301, 302, 303, 307, 308) and nxt:
+                loc = urllib.parse.urljoin(loc, nxt)
+                continue
+            return st, loc
+        except Exception:
+            return 0, loc
+    return st, loc
+
+
 def static_checks():
     st, body, final = http_get(LIVE)
     check("live URL 200", st == 200 and len(body) > 5000, st)
-    check("live final URL is runlocaltools.com/MedChronOrbit/", final.rstrip("/") == LIVE.rstrip("/"), final)
+    check("live final URL is medchronorbit.runlocaltools.com/", final.rstrip("/") == LIVE.rstrip("/"), final)
     idx = body.decode("utf-8", "ignore")
     check("live canonical", '<link rel="canonical" href="' + CANON + '"' in idx)
     check("live JSON-LD WebApplication + FAQPage", '"WebApplication"' in idx and '"FAQPage"' in idx)
@@ -70,8 +93,10 @@ def static_checks():
     st0, _, _ = http_get(LIVE, follow=False)
     check("live direct 200 (no redirect)", st0 == 200, st0)
 
-    stl, _, finall = http_get(LEGACY)
-    check("legacy github.io URL resolves to runlocaltools.com/MedChronOrbit/", stl == 200 and finall.rstrip("/") == LIVE.rstrip("/"), (stl, finall))
+    stl, finall = legacy_chain(LEGACY)
+    check("legacy github.io URL chain ends at medchronorbit.runlocaltools.com", stl == 200 and finall.rstrip("/") == LIVE.rstrip("/"), (stl, finall))
+    stop, finallp = legacy_chain("https://runlocaltools.com/MedChronOrbit/")
+    check("old runlocaltools.com/MedChronOrbit/ path redirects to medchronorbit subdomain", stop == 200 and finallp.rstrip("/") == LIVE.rstrip("/"), (stop, finallp))
 
     for p in ["about.html", "faq.html", "privacy.html", "404.html", "robots.txt", "sitemap.xml", "THIRD_PARTY_LICENSES.md", "README.md",
               "assets/style.css", "assets/app.js", "assets/vendor/pdf-lib.min.js", "assets/og-image.png", "assets/favicon.svg"]:
@@ -82,7 +107,7 @@ def static_checks():
     smt = sm.decode("utf-8", "ignore")
     check("live sitemap 4 URLs", smt.count("<loc>") == 4 and CANON in smt)
     st, rb, _ = http_get(LIVE + "robots.txt")
-    check("live robots sitemap", b"Sitemap: https://runlocaltools.com/MedChronOrbit/sitemap.xml" in rb)
+    check("live robots sitemap", b"Sitemap: https://medchronorbit.runlocaltools.com/sitemap.xml" in rb)
     st, og, _ = http_get(LIVE + "assets/og-image.png")
     check("live og-image 1200x630", og[:8] == b"\x89PNG\r\n\x1a\n" and int.from_bytes(og[16:20], "big") == 1200 and int.from_bytes(og[20:24], "big") == 630)
     st, ab, _ = http_get(LIVE + "about.html")
@@ -183,8 +208,8 @@ async def main():
         check("live: JSON restored (case + 11 events + 8 of 9)", (await page.input_value("#case-name")) == "Doe v. Mercy General Hospital" and await page.eval_on_selector_all("#event-list .item-card", "els => els.length") == 11 and "8 of 9" in (await page.inner_text("#progress-text")))
         await page.screenshot(path=str(SHOTS / "live-export.png"))
 
-        bad_host = [r for r in reqs if not (r["url"].startswith("https://runlocaltools.com/") or r["url"].startswith("https://www.runlocaltools.com/"))]
-        check("live network: only runlocaltools.com requests", len(bad_host) == 0, bad_host[:3])
+        bad_host = [r for r in reqs if not (r["url"].startswith("https://medchronorbit.runlocaltools.com/"))]
+        check("live network: only medchronorbit.runlocaltools.com requests", len(bad_host) == 0, bad_host[:3])
         check("live network: GET only, no bodies", all(r["method"] == "GET" and r["post"] is None for r in reqs))
         check("live: no console/page errors", len(errs) == 0, errs[:5])
         await ctx.close()

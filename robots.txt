@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://runlocaltools.com/MedChronOrbit/sitemap.xml
+Sitemap: https://medchronorbit.runlocaltools.com/sitemap.xml

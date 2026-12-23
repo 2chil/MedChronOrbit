@@ -46,7 +46,7 @@ OUT = ROOT.parent / "test-output"
 SHOTS.mkdir(parents=True, exist_ok=True)
 OUT.mkdir(parents=True, exist_ok=True)
 
-CANONICAL = "https://runlocaltools.com/MedChronOrbit/"
+CANONICAL = "https://medchronorbit.runlocaltools.com/"
 DISCLAIMER = "DRAFT medical chronology workbench — not legal advice, medical opinion, or HIPAA-certified EHR/BAA service. Everything runs 100% locally in your browser; zero patient data is uploaded or transmitted."
 DISC_PDF = DISCLAIMER.replace("—", "-")
 
@@ -95,9 +95,10 @@ PAGES = ["index.html", "about.html", "faq.html", "privacy.html", "404.html"]
 ASSETS = ["assets/style.css", "assets/app.js", "assets/vendor/pdf-lib.min.js", "assets/og-image.png", "assets/favicon.svg"]
 SISTERS = ["https://snipbg.runlocaltools.com/", "https://textorbit.runlocaltools.com/", "https://signlane.runlocaltools.com/",
            "https://saveimageas.runlocaltools.com/", "https://gridtosheet.runlocaltools.com/", "https://waveorbit.runlocaltools.com/",
-           "https://upscalenest.runlocaltools.com/", "https://invoorbit.runlocaltools.com/", "https://runlocaltools.com/PayAppOrbit/",
-           "https://runlocaltools.com/SDSOrbit/", "https://runlocaltools.com/SuperbillOrbit/", "https://runlocaltools.com/LeaseOrbit/",
-           "https://nutrilabelorbit.runlocaltools.com/"]
+           "https://upscalenest.runlocaltools.com/", "https://invoorbit.runlocaltools.com/", "https://payapporbit.runlocaltools.com/",
+           "https://sdsorbit.runlocaltools.com/", "https://superbillorbit.runlocaltools.com/", "https://leaseorbit.runlocaltools.com/",
+           "https://nutrilabelorbit.runlocaltools.com/", "https://esaorbit.runlocaltools.com/",
+           "https://stormorbit.runlocaltools.com/"]
 
 
 def static_checks(base):
@@ -111,9 +112,9 @@ def static_checks(base):
         htmls[p] = body.decode("utf-8", "ignore")
     idx = htmls["index.html"]
 
-    check("index canonical", '<link rel="canonical" href="https://runlocaltools.com/MedChronOrbit/"' in idx)
-    check("index og:url", '<meta property="og:url" content="https://runlocaltools.com/MedChronOrbit/"' in idx)
-    check("index og:image", "https://runlocaltools.com/MedChronOrbit/assets/og-image.png" in idx)
+    check("index canonical", '<link rel="canonical" href="https://medchronorbit.runlocaltools.com/"' in idx)
+    check("index og:url", '<meta property="og:url" content="https://medchronorbit.runlocaltools.com/"' in idx)
+    check("index og:image", "https://medchronorbit.runlocaltools.com/assets/og-image.png" in idx)
     check("index twitter summary_large_image", 'name="twitter:card" content="summary_large_image"' in idx)
     for p in ["about.html", "faq.html", "privacy.html"]:
         check("canonical " + p, ('<link rel="canonical" href="' + CANONICAL + p + '"') in htmls[p])
@@ -149,14 +150,14 @@ def static_checks(base):
     locs = [e.text for e in root.findall(".//s:loc", ns)]
     check("sitemap 4 URLs", locs == [CANONICAL, CANONICAL + "faq.html", CANONICAL + "about.html", CANONICAL + "privacy.html"], locs)
     st, rb = http_get(base + "/robots.txt")
-    check("robots sitemap line", b"Sitemap: https://runlocaltools.com/MedChronOrbit/sitemap.xml" in rb)
+    check("robots sitemap line", b"Sitemap: https://medchronorbit.runlocaltools.com/sitemap.xml" in rb)
 
     for p in PAGES:
         check("disclaimer on " + p, DISCLAIMER in norm(htmls[p]))
 
     for p in PAGES:
         ok = all(s in htmls[p] for s in SISTERS) and "https://runlocaltools.com/" in htmls[p]
-        check("footer hub + 13 sister links on " + p, ok)
+        check(f"footer hub + {len(SISTERS)} sister links on " + p, ok)
 
     for p in ["index.html", "about.html", "faq.html", "privacy.html"]:
         t = re.search(r"<title>(.*?)</title>", htmls[p], re.S).group(1)
@@ -166,7 +167,7 @@ def static_checks(base):
 
     for p in PAGES:
         srcs = re.findall(r'<(?:script|link|img)[^>]+(?:src|href)="([^"]+)"', htmls[p])
-        ext = [s for s in srcs if s.startswith("http") and "runlocaltools.com/MedChronOrbit/" not in s]
+        ext = [s for s in srcs if s.startswith("http") and "medchronorbit.runlocaltools.com/" not in s]
         check("no third-party script/style/img on " + p, len(ext) == 0, ext)
     for p in PAGES + ["assets/app.js", "assets/style.css"]:
         body = htmls[p] if p in htmls else http_get(base + "/" + p)[1].decode("utf-8", "ignore")
