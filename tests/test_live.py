@@ -62,10 +62,14 @@ def http_get(url, follow=True):
 
 def legacy_chain(url, max_hops=5):
     """Follow redirects hop by hop (no auto-follow); return (final status, final URL)."""
+    class _NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, msg, headers, newurl):
+            return None
+
     loc = url
     st = 0
     for _ in range(max_hops):
-        opener = urllib.request.build_opener(NoRedirect)
+        opener = urllib.request.build_opener(_NoRedirect)
         try:
             with opener.open(loc, timeout=30) as r:
                 return r.status, r.geturl()
