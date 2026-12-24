@@ -30,7 +30,7 @@ The page loads its own static files (`index.html`, `assets/style.css`, `assets/a
 ```
 index.html                 landing + tool (6 tabs)
 about.html, faq.html, privacy.html, 404.html
-medical-chronology-template.html, medical-chronology-example.html, medical-chronology-software-free.html, how-to-make-a-medical-chronology.html
+medical-chronology-template.html, medical-chronology-example.html, medical-chronology-software-free.html, how-to-make-a-medical-chronology.html, chronos-alternative.html
 assets/app.js              UI, statistics, filters, gap detection, PDF builder, CSV/TSV, JSON save/load, IndexedDB autosave
 assets/ga-init.js          Consent Mode v2 default + GA4 init (G-MP1WEGSGJN)
 assets/consent.js          cookie banner + footer Cookie settings

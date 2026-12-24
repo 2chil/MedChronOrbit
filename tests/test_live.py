@@ -103,15 +103,15 @@ def static_checks():
     check("old runlocaltools.com/MedChronOrbit/ path redirects to medchronorbit subdomain", stop == 200 and finallp.rstrip("/") == LIVE.rstrip("/"), (stop, finallp))
 
     for p in ["about.html", "faq.html", "privacy.html", "404.html", "robots.txt", "sitemap.xml", "THIRD_PARTY_LICENSES.md", "README.md",
-              "medical-chronology-template.html", "medical-chronology-example.html", "medical-chronology-software-free.html", "how-to-make-a-medical-chronology.html",
+              "medical-chronology-template.html", "medical-chronology-example.html", "medical-chronology-software-free.html", "how-to-make-a-medical-chronology.html", "chronos-alternative.html",
               "assets/style.css", "assets/app.js", "assets/pro.js", "assets/consent.js", "assets/ga-init.js", "assets/vendor/pdf-lib.min.js", "assets/og-image.png", "assets/favicon.svg"]:
         st, b, _ = http_get(LIVE + p)
         check("live static 200: " + p, st == 200 and len(b) > 0, st)
 
     st, sm, _ = http_get(LIVE + "sitemap.xml")
     smt = sm.decode("utf-8", "ignore")
-    check("live sitemap 8 URLs", smt.count("<loc>") == 8 and CANON in smt)
-    for u in [CANON + "medical-chronology-template.html", CANON + "medical-chronology-example.html", CANON + "medical-chronology-software-free.html", CANON + "how-to-make-a-medical-chronology.html"]:
+    check("live sitemap 9 URLs", smt.count("<loc>") == 9 and CANON in smt)
+    for u in [CANON + "medical-chronology-template.html", CANON + "medical-chronology-example.html", CANON + "medical-chronology-software-free.html", CANON + "how-to-make-a-medical-chronology.html", CANON + "chronos-alternative.html"]:
         check("live sitemap url: " + u, "<loc>" + u + "</loc>" in smt)
     check("live: GA4 init + consent loader on index", "assets/ga-init.js" in idx and "assets/consent.js" in idx)
     st, rb, _ = http_get(LIVE + "robots.txt")
