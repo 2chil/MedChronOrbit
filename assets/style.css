@@ -448,3 +448,35 @@ body.modal-open { overflow: hidden; }
 @media (max-width: 700px) {
   .page-body table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 }
+
+/* ---------- Hero CTA, answer, Free vs Pro comparison (2026-12-24) ---------- */
+section[id] { scroll-margin-top: 80px; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 14px; }
+.hero-cta .btn-primary, .hero-cta .btn-secondary { text-decoration: none; }
+.hero-answer { margin: 0 0 16px; color: var(--text-2); font-size: 0.94rem; line-height: 1.55; max-width: 900px; }
+.hero-answer strong { color: var(--text); }
+.hero-answer a { color: var(--accent-2); font-weight: 700; white-space: nowrap; }
+.cmp-title { margin: 22px 0 0; font-size: 1.05rem; letter-spacing: -0.01em; }
+.cmp-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 12px; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); }
+.cmp-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.cmp-table th, .cmp-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; color: var(--text-2); }
+.cmp-table th { background: var(--panel-2); color: var(--text); font-size: 0.8rem; font-weight: 800; }
+.cmp-table tr:last-child td { border-bottom: 0; }
+.cmp-table td:first-child { color: var(--text); }
+.cmp-table .col-ours { background: var(--accent-soft); color: var(--text); font-weight: 600; }
+@media (max-width: 720px) {
+  .hero { padding: 16px 0 8px; }
+  .hero h1 { font-size: 1.44rem; line-height: 1.1; margin: 8px 0 8px; }
+  .eyebrow { font-size: 0.72rem; padding: 4px 9px; }
+  .lead { font-size: 0.84rem; line-height: 1.45; margin-bottom: 8px; }
+  .hero-answer { font-size: 0.8rem; line-height: 1.45; margin-bottom: 8px; }
+  .hero-cta { gap: 8px; margin-bottom: 8px; }
+  .hero-cta .btn-primary, .hero-cta .btn-secondary { padding: 8px 11px; font-size: 0.82rem; }
+  .trust-row { gap: 6px; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
+  .chip { font-size: 0.72rem; padding: 4px 8px; flex: 0 0 auto; }
+  .chip svg { width: 11px; height: 11px; }
+  .disclaimer-bar { margin-top: 8px; padding: 7px 9px; font-size: 0.74rem; line-height: 1.38; }
+  .trademark-note { font-size: 0.68rem; line-height: 1.35; margin-top: 6px; }
+  .cmp-table { font-size: 0.82rem; min-width: 520px; }
+  .cmp-table th, .cmp-table td { padding: 8px 10px; }
+}
